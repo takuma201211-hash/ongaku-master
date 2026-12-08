@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="ja" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>音楽マスター演習：オーケストラの楽器・リコーダー 全160問</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans JP', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            transition: background-color 0.2s, color 0.2s;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* 赤シート暗記用スタイル */
+        .blank-slot {
+            display: inline-block;
+            padding: 1px 8px;
+            margin: 0 2px;
+            border-bottom: 2px solid #e11d48;
+            color: #e11d48;
+            font-weight: 700;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.15s ease;
+            user-select: none;
+        }
+        .dark .blank-slot {
+            border-bottom-color: #fb7185;
+            color: #fb7185;
+        }
+        .red-sheet-active .blank-slot:not(.revealed) {
+            background-color: #e11d48;
+            color: transparent !important;
+            border-bottom-color: #be123c;
+        }
+        .red-sheet-active .blank-slot.revealed {
+            background-color: rgba(225, 29, 72, 0.12);
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(156, 163, 175, 0.5); border-radius: 3px; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+
+    <!-- ヘッダー -->
+    <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-800/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-700 shadow-sm">
+        <div class="max-w-5xl mx-auto px-3 sm:px-4 h-16 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 cursor-pointer shrink-0" onclick="confirmAndNavigate('home')">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-500 to-indigo-600 flex items-center justify-center text-white font-bold shadow-md">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path></svg>
+                </div>
+                <div>
+                    <h1 class="font-bold text-sm sm:text-lg leading-tight tracking-tight">音楽マスター演習</h1>
+                    <p class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400">オーケストラの楽器・リコーダー 全160問</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1 sm:gap-2">
+                <button onclick="confirmAndNavigate('home')" id="nav-home-btn" class="px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 transition flex items-center gap-1">
+                    <span>🏠</span><span class="hidden xs:inline sm:inline">ホーム</span>
+                </button>
+                <button onclick="confirmAndNavigate('review')" id="nav-review-btn" class="px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg bg-amber-50 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900/60 transition flex items-center gap-1">
+                    <span>📌</span><span>要復習</span>
+                    <span id="review-badge" class="px-1.5 py-0.2 text-xs font-bold bg-amber-500 text-white rounded-full">0</span>
+                </button>
+                <button onclick="confirmAndNavigate('print')" id="nav-print-btn" class="px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg bg-rose-50 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/60 transition flex items-center gap-1">
+                    <span>📄</span><span>原本プリント</span>
+                </button>
+                <button onclick="toggleDarkMode()" aria-label="ダークモード切替" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600 transition">
+                    <svg id="sun-icon" class="w-4 h-4 sm:w-5 sm:h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    <svg id="moon-icon" class="w-4 h-4 sm:w-5 sm:h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- ==================== ホーム画面 ==================== -->
+        <div id="home-view" class="fade-in space-y-8">
+            
+            <!-- ステータス＆模擬試験バナー -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="md:col-span-2 bg-gradient-to-r from-indigo-600 via-purple-600 to-rose-600 rounded-2xl p-6 text-white shadow-lg flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-2.5 py-1 bg-white/20 rounded-full text-xs font-semibold mb-3">音楽 定期考査・実力テスト完全対応</span>
+                        <h2 class="text-xl sm:text-2xl font-bold mb-2">実力テスト・ランダム演習モード</h2>
+                        <p class="text-indigo-100 text-sm mb-4 leading-relaxed">
+                            配布プリント7枚に記載されている内容のみ（一般問題102問＋応用問題60問 計162問）から出題します。空欄だけでなく人物名や本文の解説・図表・手書きメモまでプリントの範囲内で完全網羅しています。
+                        </p>
+                    </div>
+
+                    <div class="space-y-3 pt-2 border-t border-white/20">
+                        <div class="flex flex-wrap items-center gap-4 text-xs sm:text-sm">
+                            <label class="font-semibold flex items-center gap-1.5">
+                                <span>出題数設定:</span>
+                                <select id="exam-count-select" class="px-2.5 py-1 rounded-lg bg-white/20 text-white border border-white/30 font-bold focus:outline-none">
+                                    <option value="10" class="text-slate-800">10問</option>
+                                    <option value="20" selected class="text-slate-800">20問</option>
+                                    <option value="30" class="text-slate-800">30問</option>
+                                    <option value="40" class="text-slate-800">40問</option>
+                                    <option value="50" class="text-slate-800">50問</option>
+                                    <option value="all" class="text-slate-800">全問</option>
+                                </select>
+                            </label>
+                        </div>
+                        <div class="flex flex-wrap gap-2.5">
+                            <button onclick="startMockExam('all')" class="px-4 py-2.5 bg-white text-indigo-700 font-bold text-xs sm:text-sm rounded-xl shadow hover:bg-indigo-50 transition">
+                                総合模擬試験を開始
+                            </button>
+                            <button onclick="startMockExam('applied')" class="px-4 py-2.5 bg-indigo-900/60 text-white border border-white/30 font-semibold text-xs sm:text-sm rounded-xl hover:bg-indigo-900 transition">
+                                応用力集中テストを開始
+                            </button>
+                            <button onclick="startRandomAllQuiz()" class="px-4 py-2.5 bg-slate-900/70 text-white font-semibold text-xs sm:text-sm rounded-xl shadow border border-white/20 hover:bg-slate-900 transition flex items-center gap-1.5">
+                                <span>🔀 すべての問題からランダム出題</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 学習進捗カード -->
+                <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-bold text-slate-700 dark:text-slate-200 text-sm">全体の学習進捗</h3>
+                            <button onclick="resetProgress()" class="text-xs text-slate-400 hover:text-rose-500 transition">リセット</button>
+                        </div>
+                        <div class="flex items-baseline gap-2 my-2">
+                            <span id="total-mastered" class="text-3xl font-extrabold text-indigo-600 dark:text-indigo-400">0</span>
+                            <span class="text-sm text-slate-500 dark:text-slate-400">/ <span id="total-questions-count">160</span> 問正解済</span>
+                        </div>
+                        <div class="w-full bg-slate-100 dark:bg-slate-700 rounded-full h-2.5 mb-3 overflow-hidden">
+                            <div id="overall-progress-bar" class="bg-indigo-600 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 dark:border-slate-700 flex justify-between text-xs text-slate-500 dark:text-slate-400">
+                        <span>一般問題: 102問</span>
+                        <span>応用問題: 60問</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 一般問題カテゴリ一覧 -->
+            <section>
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h3 class="text-lg font-bold flex items-center gap-2">
+                            <span class="w-2 h-6 bg-indigo-600 rounded-full"></span>
+                            一般問題（単元別・基礎〜標準 全102問）
+                        </h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">空欄だけでなく人物名・歴史エピソード・本文の解説・図表・メモまで幅広く出題します</p>
+                    </div>
+                    <button onclick="startCategoryQuiz('general_all')" class="text-xs sm:text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+                        一般問題をすべて演習 →
+                    </button>
+                </div>
+
+                <div id="general-categories-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- JSで動的生成 -->
+                </div>
+            </section>
+
+            <!-- 応用問題カテゴリ（独立セクション） -->
+            <section>
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h3 class="text-lg font-bold flex items-center gap-2">
+                            <span class="w-2 h-6 bg-rose-600 rounded-full"></span>
+                            応用問題カテゴリ（比較考察・指番号演算・ボレロ総合 全60問）
+                        </h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">木管と金管の本質比較、リコーダーの指番号・歴史因果、ラヴェル《ボレロ》登場楽器の識別</p>
+                    </div>
+                </div>
+
+                <div id="applied-categories-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- JSで動的生成 -->
+                </div>
+            </section>
+        </div>
+
+        <!-- ==================== 原本プリント閲覧画面 ==================== -->
+        <div id="print-view" class="hidden fade-in space-y-6">
+            <!-- コントロールバー -->
+            <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-wrap items-center justify-between gap-4 sticky top-16 z-20">
+                <div>
+                    <h2 class="text-base sm:text-lg font-bold flex items-center gap-2">
+                        <span>📄 音楽配布プリント完全再現（全7枚構成）</span>
+                    </h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">赤字の空欄箇所はクリック／タップで個別に表示・非表示を切り替えられます</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="toggleRedSheet()" id="red-sheet-btn" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm shadow transition flex items-center gap-1.5">
+                        <span>📕 赤シート：OFF（すべて隠す）</span>
+                    </button>
+                    <button onclick="revealAllBlanks()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-xs sm:text-sm font-semibold transition">
+                        すべて表示
+                    </button>
+                </div>
+            </div>
+
+            <!-- プリント目次ジャンプ -->
+            <div class="flex flex-wrap gap-2 text-xs">
+                <a href="#sheet-1" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 font-semibold">① 金管楽器</a>
+                <a href="#sheet-2" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 font-semibold">② 木管楽器（前編）</a>
+                <a href="#sheet-3" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 font-semibold">③ 木管（後編）・分類原理</a>
+                <a href="#sheet-4" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 font-semibold">④ リコーダーの種類・指番号</a>
+                <a href="#sheet-5" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 font-semibold">⑤ リコーダーの歴史・伝来</a>
+                <a href="#sheet-6" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 font-semibold">⑥ 打楽器（ティンパニ〜チェレスタ）</a>
+                <a href="#sheet-7" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 font-semibold">⑦ 打楽器（マリンバ・グロッケン）</a>
+            </div>
+
+            <!-- プリント本体コンテナ -->
+            <div id="print-sheets-container" class="space-y-8">
+                
+                <!-- プリント1枚目：金管楽器 -->
+                <article id="sheet-1" class="bg-white dark:bg-slate-800 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-700 shadow-sm space-y-6">
+                    <div class="border-b-2 border-slate-800 dark:border-slate-500 pb-2 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400">プリント 1枚目</span>
+                            <h3 class="text-xl font-extrabold">🎺 オーケストラで使う楽器 〜吹いて音を出す楽器：金管楽器〜</h3>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- 左半分 -->
+                        <div class="space-y-5">
+                            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 space-y-2 text-sm">
+                                <div class="font-bold text-base">① <span class="blank-slot" onclick="toggleSingleBlank(this)">トランペット</span></div>
+                                <ul class="list-disc list-inside space-y-1.5 text-slate-700 dark:text-slate-300">
+                                    <li>② <span class="blank-slot" onclick="toggleSingleBlank(this)">マウスピース</span> に口を当て、唇を震わせて音を出す。</li>
+                                    <li>朝顔状の部分を<strong>ベル</strong>といい、ベルの内にはめる弱音器（手書きメモ）を <span class="blank-slot" onclick="toggleSingleBlank(this)">ミュート</span> という。</li>
+                                    <li>起源は数千年もの過去にさかのぼる。古代のトランペットは、素材も木、竹、樹皮、粘土、人骨、金属などさまざま。あらゆる大陸に存在し、宗教的な儀式や呪術に使われていたと考えられている。</li>
+                                </ul>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 space-y-2 text-sm">
+                                <div class="font-bold text-base">③ <span class="blank-slot" onclick="toggleSingleBlank(this)">トロンボーン</span></div>
+                                <ul class="list-disc list-inside space-y-1.5 text-slate-700 dark:text-slate-300">
+                                    <li>④ <span class="blank-slot" onclick="toggleSingleBlank(this)">スライド</span> を伸縮させて音（管の長さ）を変える。</li>
+                                    <li>マウスピースとベルを備える。</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- 右半分 -->
+                        <div class="space-y-5">
+                            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 space-y-2 text-sm">
+                                <div class="font-bold text-base">⑤ <span class="blank-slot" onclick="toggleSingleBlank(this)">ホルン</span></div>
+                                <ul class="list-disc list-inside space-y-1.5 text-slate-700 dark:text-slate-300">
+                                    <li>起源は ⑥ <span class="blank-slot" onclick="toggleSingleBlank(this)">角笛</span>。17世紀のフランスでは馬上の狩人が肩にかけて持てるように円環状の狩猟ホルンが誕生した。</li>
+                                    <li>肩に提げて持ち運んだため、角笛のベルは後ろを向くことになり、ホルンのベルも後ろ向き。</li>
+                                    <li>ベルが後ろ向きだと室内ではホルンはステージの後ろの壁に反射した音を聴客に聴かせている。したがって、<strong>壁がどんな材質かでも音の印象が変わる</strong>。</li>
+                                </ul>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 space-y-2 text-sm">
+                                <div class="font-bold text-base">⑦ <span class="blank-slot" onclick="toggleSingleBlank(this)">チューバ（テューバ）</span></div>
+                                <ul class="list-disc list-inside space-y-1.5 text-slate-700 dark:text-slate-300">
+                                    <li>金管楽器の中で最も低い音域を担当する大型の楽器。</li>
+                                    <li>チューバの仲間（体に巻きつけて担ぐマーチング用）：⑧ <span class="blank-slot" onclick="toggleSingleBlank(this)">スーザフォン</span></li>
+                                    <li>チューバの仲間（より小型で柔らかい音色）：⑨ <span class="blank-slot" onclick="toggleSingleBlank(this)">ユーフォニウム</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- プリント2枚目：木管楽器（前編） -->
+                <article id="sheet-2" class="bg-white dark:bg-slate-800 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-700 shadow-sm space-y-6">
+                    <div class="border-b-2 border-slate-800 dark:border-slate-500 pb-2">
+                        <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400">プリント 2枚目</span>
+                        <h3 class="text-xl font-extrabold">🎶 オーケストラで使う楽器 〜吹いて音を出す楽器：木管楽器（前編）〜</h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+                        <div class="space-y-5">
+                            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 space-y-2">
+                                <div class="font-bold text-base">① <span class="blank-slot" onclick="toggleSingleBlank(this)">フルート</span></div>
+                                <ul class="list-disc list-inside space-y-1.5 text-slate-700 dark:text-slate-300">
+                                    <li>② <span class="blank-slot" onclick="toggleSingleBlank(this)">リッププレート</span> に下唇を当てて、③ <span class="blank-slot" onclick="toggleSingleBlank(this)">歌口</span> に息を吹きこむ。吹き込む角度や唇の安定性が演奏に大きく影響する。</li>
+                                    <li>同じ指使いで1オクターヴ高い音が出る ④ <span class="blank-slot" onclick="toggleSingleBlank(this)">ピッコロ</span> や、アルトフルート、バスフルート、コントラバスフルートなど大小さまざまな仲間がある。</li>
+                                </ul>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 space-y-2">
+                                <div class="font-bold text-base">⑤ <span class="blank-slot" onclick="toggleSingleBlank(this)">オーボエ</span> <span class="text-xs font-normal text-slate-500">（※フランス語で「高い音の木」の意味）</span></div>
+                                <ul class="list-disc list-inside space-y-1.5 text-slate-700 dark:text-slate-300">
+                                    <li>葦（あし）の一種の素材を薄く削った ⑥ <span class="blank-slot" onclick="toggleSingleBlank(this)">リード</span> を使用する。演奏の前には水に浸けて湿らせる必要があり、目安は<strong>ぬるま湯に2〜3分</strong>（浸けすぎると成分が溶け出して使えなくなる）。</li>
+                                    <li>オーボエの仲間として、ラヴェル《ボレロ》に出てくる ⑦ <span class="blank-slot" onclick="toggleSingleBlank(this)">オーボエ・ダモーレ</span> などがある。</li>
+                                    <li>オーボエは、オーケストラの ⑧ <span class="blank-slot" onclick="toggleSingleBlank(this)">チューニング</span> の標準音を担当する。</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="space-y-5">
+                            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 space-y-2">
+                                <div class="font-bold text-base">⑩ <span class="blank-slot" onclick="toggleSingleBlank(this)">クラリネット</span></div>
+                                <ul class="list-disc list-inside space-y-1.5 text-slate-700 dark:text-slate-300">
+                                    <li>リードを ⑪ <span class="blank-slot" onclick="toggleSingleBlank(this)">リガチャー</span> でマウスピースに固定する（古くは紐が使われていたが、現在はベルト状の皮・人造皮革・金属製などが一般的）。</li>
+                                    <li>E♭クラリネット（⑫ <span class="blank-slot" onclick="toggleSingleBlank(this)">小クラリネット</span>）はじめ、アルトクラリネット、バスクラリネットなど約10種類ほどの仲間がある。</li>
+                                    <li class="text-xs text-slate-500">手書きメモ：ガーシュウィン《ラプソディ・イン・ブルー》の冒頭グリッサンドで有名。</li>
+                                </ul>
+                            </div>
+
+                            <!-- 比較表 -->
+                            <div class="p-4 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800 space-y-2">
+                                <div class="font-bold text-indigo-800 dark:text-indigo-300">【重要】クラリネットとオーボエの3つの違い</div>
+                                <table class="w-full text-xs border-collapse border border-slate-300 dark:border-slate-600">
+                                    <thead>
+                                        <tr class="bg-slate-100 dark:bg-slate-700">
+                                            <th class="border border-slate-300 dark:border-slate-600 p-2">比較項目</th>
+                                            <th class="border border-slate-300 dark:border-slate-600 p-2">オーボエ</th>
+                                            <th class="border border-slate-300 dark:border-slate-600 p-2">クラリネット</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="border border-slate-300 dark:border-slate-600 p-2 font-semibold">その1：吹き口の形</td>
+                                            <td class="border border-slate-300 dark:border-slate-600 p-2">リードをそのまま装着</td>
+                                            <td class="border border-slate-300 dark:border-slate-600 p-2">リードをマウスピースに装着</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="border border-slate-300 dark:border-slate-600 p-2 font-semibold">その2：リードの種類</td>
+                                            <td class="border border-slate-300 dark:border-slate-600 p-2">⑬ <span class="blank-slot" onclick="toggleSingleBlank(this)">ダブル</span> リード</td>
+                                            <td class="border border-slate-300 dark:border-slate-600 p-2">⑭ <span class="blank-slot" onclick="toggleSingleBlank(this)">シングル</span> リード</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="border border-slate-300 dark:border-slate-600 p-2 font-semibold">その3：ベルの形状</td>
+                                            <td class="border border-slate-300 dark:border-slate-600 p-2">やや細く丸みのある先端</td>
+                                            <td class="border border-slate-300 dark:border-slate-600 p-2">ラッパ状に大きく開いたベル</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- プリント3枚目：木管楽器（後編）・分類 -->
+                <article id="sheet-3" class="bg-white dark:bg-slate-800 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-700 shadow-sm space-y-6">
+                    <div class="border-b-2 border-slate-800 dark:border-slate-500 pb-2">
+                        <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400">プリント 3枚目</span>
+                        <h3 class="text-xl font-extrabold">🎷 木管楽器（後編）＆ 木管楽器？金管楽器？の分類基準</h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+                        <div class="space-y-5">
+                            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 space-y-2">
+                                <div class="font-bold text-base">⑮ <span class="blank-slot" onclick="toggleSingleBlank(this)">ファゴット</span></div>
+                                <ul class="list-disc list-inside space-y-1.5 text-slate-700 dark:text-slate-300">
+                                    <li>⑯ <span class="blank-slot" onclick="toggleSingleBlank(this)">ボーカル（クルーク）</span> というS字型の金属の吹き口にダブルリードを装着する。</li>
+                                    <li>長い管を二つ折りにした楽器で、折り返しの場所には ⑰ <span class="blank-slot" onclick="toggleSingleBlank(this)">U字管</span> と呼ばれるUの字型の金属部分がある。</li>
+                                </ul>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 space-y-2">
+                                <div class="font-bold text-base">⑱ <span class="blank-slot" onclick="toggleSingleBlank(this)">サクソフォン</span></div>
+                                <ul class="list-disc list-inside space-y-1.5 text-slate-700 dark:text-slate-300">
+                                    <li>サクソフォンとユーフォニアムは、いずれも<strong>19世紀に発明</strong>され、楽器類のなかでは比較的新しい楽器のため、オーケストラで使われる機会はあまりない。</li>
+                                    <li>⑲ <span class="blank-slot" onclick="toggleSingleBlank(this)">アドルフ・サックス</span> が発明。現在一般的に使われている楽器の中では珍しく、発明した人がはっきりしている楽器。</li>
+                                    <li>現在主に使用されているのは、<strong>ソプラニーノ、ソプラノ、アルト、テナー、バリトン、バス</strong>の6種類。</li>
+                                    <li>ラヴェル《ボレロ》で使用されていたのは、<strong>テナーサクソフォン</strong>と<strong>ソプラノサクソフォン</strong>（ソプラニーノも指定あり）。</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="p-5 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 space-y-4 flex flex-col justify-center">
+                            <h4 class="text-lg font-extrabold text-amber-900 dark:text-amber-300">【超重要】木管楽器？金管楽器？</h4>
+                            <p class="leading-relaxed">
+                                つい、材質（木製か金属製か）で考えてしまいがちだが、木管・金管の分類は、<strong>音を出す原理、仕組み</strong>で分類される！
+                            </p>
+                            <div class="space-y-3 bg-white dark:bg-slate-800 p-4 rounded-xl border border-amber-200 dark:border-amber-800">
+                                <div>
+                                    <span class="font-bold text-indigo-600 dark:text-indigo-400">木管楽器 ……</span>
+                                    <span class="blank-slot" onclick="toggleSingleBlank(this)">唇の振動によらない方法で音を出す</span>
+                                    <p class="text-xs text-slate-500 mt-1">（例：歌口に息を吹き込むフルート、リードを振動させるオーボエ・クラリネット・ファゴット・サクソフォンは金属製でも木管楽器！）</p>
+                                </div>
+                                <div class="pt-2 border-t border-slate-100 dark:border-slate-700">
+                                    <span class="font-bold text-rose-600 dark:text-rose-400">金管楽器 ……</span>
+                                    <span class="blank-slot" onclick="toggleSingleBlank(this)">唇の振動によって音を出す</span>
+                                    <p class="text-xs text-slate-500 mt-1">（例：木や角で作られた古代のトランペットや角笛も、唇を震わせて鳴らすため金管楽器の仲間）</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- プリント4枚目：リコーダーの種類・指番号・タンギング -->
+                <article id="sheet-4" class="bg-white dark:bg-slate-800 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-700 shadow-sm space-y-6">
+                    <div class="border-b-2 border-slate-800 dark:border-slate-500 pb-2">
+                        <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400">プリント 4枚目</span>
+                        <h3 class="text-xl font-extrabold">🪈 〜リコーダーの種類・指番号・タンギング〜</h3>
+                    </div>
+
+                    <!-- リコーダー8種類 -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-bold text-base">1. リコーダーの種類（大きい順＝低い音から高い音へ全8種類）</h4>
+                            <span class="px-2 py-0.5 text-xs font-bold bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-300 rounded">手書きメモ：ぜんぶ出る！</span>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center text-xs sm:text-sm">
+                            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700">
+                                <div class="text-slate-400 text-xs mb-1">①（最大・最低音）</div>
+                                <span class="blank-slot" onclick="toggleSingleBlank(this)">コントラバス</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700">
+                                <div class="text-slate-400 text-xs mb-1">②</div>
+                                <span class="blank-slot" onclick="toggleSingleBlank(this)">グレートバス</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700">
+                                <div class="text-slate-400 text-xs mb-1">③</div>
+                                <span class="blank-slot" onclick="toggleSingleBlank(this)">バス</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700">
+                                <div class="text-slate-400 text-xs mb-1">④</div>
+                                <span class="blank-slot" onclick="toggleSingleBlank(this)">テノール</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border-2 border-indigo-400">
+                                <div class="text-indigo-600 dark:text-indigo-300 font-bold text-[11px] mb-1">⑤ 学校教育（中学校）</div>
+                                <span class="blank-slot" onclick="toggleSingleBlank(this)">アルト</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border-2 border-indigo-400">
+                                <div class="text-indigo-600 dark:text-indigo-300 font-bold text-[11px] mb-1">⑥ 学校教育（小学校）</div>
+                                <span class="blank-slot" onclick="toggleSingleBlank(this)">ソプラノ</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700">
+                                <div class="text-slate-400 text-xs mb-1">⑦</div>
+                                <span class="blank-slot" onclick="toggleSingleBlank(this)">ソプラニーノ</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700">
+                                <div class="text-slate-400 text-xs mb-1">⑧（最小・最高音）</div>
+                                <span class="blank-slot" onclick="toggleSingleBlank(this)">クライネソプラニーノ</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 指番号＆タンギング -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm pt-2">
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700">
+                            <h4 class="font-bold text-base mb-3">2. 指番号を覚えよう（トーンホール＝指穴の番号）</h4>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="p-3 bg-white dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700">
+                                    <div class="font-bold text-indigo-600 dark:text-indigo-400 mb-2">【左手（上側）】</div>
+                                    <ul class="space-y-1.5">
+                                        <li>親指（裏穴）：（ <span class="blank-slot" onclick="toggleSingleBlank(this)">0</span> ）</li>
+                                        <li>人さし指：（ <span class="blank-slot" onclick="toggleSingleBlank(this)">1</span> ）</li>
+                                        <li>中指：（ <span class="blank-slot" onclick="toggleSingleBlank(this)">2</span> ）</li>
+                                        <li>薬指：（ <span class="blank-slot" onclick="toggleSingleBlank(this)">3</span> ）</li>
+                                    </ul>
+                                </div>
+                                <div class="p-3 bg-white dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700">
+                                    <div class="font-bold text-rose-600 dark:text-rose-400 mb-2">【右手（下側）】</div>
+                                    <ul class="space-y-1.5">
+                                        <li>人さし指：（ <span class="blank-slot" onclick="toggleSingleBlank(this)">4</span> ）</li>
+                                        <li>中指：（ <span class="blank-slot" onclick="toggleSingleBlank(this)">5</span> ）</li>
+                                        <li>薬指：（ <span class="blank-slot" onclick="toggleSingleBlank(this)">6</span> ）</li>
+                                        <li>小指：（ <span class="blank-slot" onclick="toggleSingleBlank(this)">7</span> ）</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 flex flex-col justify-center space-y-2">
+                            <h4 class="font-bold text-base">3. タンギングってなに？</h4>
+                            <p class="leading-relaxed">
+                                リコーダーの音を出したり止めたりする舌の動きのことを <span class="blank-slot" onclick="toggleSingleBlank(this)">タンギング</span> という。
+                            </p>
+                            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                                ただ音をとめるだけではなく、演奏の表現が広がるし、音と音のつなぎ目がクリアになるので必ず習得しよう。実はタンギングは「tu（トゥ）」だけではなく、様々な種類がある。
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- プリント5枚目：リコーダーの歴史・伝来 -->
+                <article id="sheet-5" class="bg-white dark:bg-slate-800 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-700 shadow-sm space-y-6">
+                    <div class="border-b-2 border-slate-800 dark:border-slate-500 pb-2">
+                        <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400">プリント 5枚目</span>
+                        <h3 class="text-xl font-extrabold">📜 〜リコーダーの歴史・現代への復活・日本への伝来〜</h3>
+                    </div>
+
+                    <!-- 時代区分表 -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-xs sm:text-sm border-collapse border border-slate-300 dark:border-slate-600">
+                            <thead>
+                                <tr class="bg-slate-100 dark:bg-slate-700">
+                                    <th class="border border-slate-300 dark:border-slate-600 p-2.5 w-32">年代</th>
+                                    <th class="border border-slate-300 dark:border-slate-600 p-2.5 w-36">時代区分</th>
+                                    <th class="border border-slate-300 dark:border-slate-600 p-2.5">リコーダーの動き</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="border border-slate-300 dark:border-slate-600 p-2.5 font-semibold">15〜16世紀</td>
+                                    <td class="border border-slate-300 dark:border-slate-600 p-2.5">① <span class="blank-slot" onclick="toggleSingleBlank(this)">ルネサンス</span></td>
+                                    <td class="border border-slate-300 dark:border-slate-600 p-2.5">現在のリコーダーの形として完成。独奏や合奏、歌や踊りの伴奏などで盛んに演奏される。</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-slate-300 dark:border-slate-600 p-2.5 font-semibold">17世紀〜18世紀半ば</td>
+                                    <td class="border border-slate-300 dark:border-slate-600 p-2.5">② <span class="blank-slot" onclick="toggleSingleBlank(this)">バロック</span></td>
+                                    <td class="border border-slate-300 dark:border-slate-600 p-2.5 space-y-1.5">
+                                        <div><strong>リコーダー全盛期！</strong> ③ <span class="blank-slot" onclick="toggleSingleBlank(this)">ジョイント</span>（継ぎ目）のある形に改良され、④ <span class="blank-slot" onclick="toggleSingleBlank(this)">ピッチ</span>（音の高さ）の調整が可能になり、音域が広がった。</div>
+                                        <div>ヴァイオリンなどと並ぶ重要な独奏楽器となり、<strong>ヴィヴァルディ</strong>や<strong>バッハ</strong>などの作曲家が活躍する作品をたくさん作った。</div>
+                                        <div>バロック期まではリコーダーでなくフルートと呼ばれており、現在のフルートの原型である横笛は ⑤ <span class="blank-slot" onclick="toggleSingleBlank(this)">フラウト・トラヴェルソ</span>（バロック・フルート）と呼ばれていた。</div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-slate-300 dark:border-slate-600 p-2.5 font-semibold">18世紀半ば〜19世紀前半</td>
+                                    <td class="border border-slate-300 dark:border-slate-600 p-2.5">⑥ <span class="blank-slot" onclick="toggleSingleBlank(this)">古典派</span></td>
+                                    <td class="border border-slate-300 dark:border-slate-600 p-2.5">次第に廃れ、演奏機会が減る（大編成オーケストラの音量の大きさに埋もれてしまうため）。</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-slate-300 dark:border-slate-600 p-2.5 font-semibold">19世紀</td>
+                                    <td class="border border-slate-300 dark:border-slate-600 p-2.5">⑦ <span class="blank-slot" onclick="toggleSingleBlank(this)">ロマン派</span></td>
+                                    <td class="border border-slate-300 dark:border-slate-600 p-2.5">リコーダーの演奏記録はあまりない。</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-slate-300 dark:border-slate-600 p-2.5 font-semibold">20世紀</td>
+                                    <td class="border border-slate-300 dark:border-slate-600 p-2.5">⑧ <span class="blank-slot" onclick="toggleSingleBlank(this)">近現代</span></td>
+                                    <td class="border border-slate-300 dark:border-slate-600 p-2.5">優れたリコーダー奏者が誕生。教育楽器として再び広まる。</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 space-y-2">
+                            <h4 class="font-bold text-base text-indigo-700 dark:text-indigo-300">リコーダーを現代によみがえらせたのは・・・？</h4>
+                            <p class="leading-relaxed">
+                                19世紀末、イギリスでロンドンのバイオリン教師だった <strong>アーノルド・ドルメッチ</strong> が古楽器の研究に取り組んでいた。ある日息子の<strong>カール</strong>がリコーダーを紛失してしまうが、アーノルドは古いリコーダーの資料から作成した詳細な設計図をもとに自分の手で楽器を製作し始める。これが20世紀におけるリコーダー復活のきっかけとなった。
+                            </p>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 space-y-2">
+                            <h4 class="font-bold text-base text-rose-700 dark:text-rose-300">日本の教育現場で使用されるようになったのはなぜ？</h4>
+                            <p class="leading-relaxed">
+                                ドイツでハ長調の演奏が容易な<strong>ジャーマン式運指</strong>のリコーダーが製作され大量生産された。<strong>1936年、ベルリンオリンピック</strong>の祭典で大勢の子どもたちが奏でるリコーダー演奏に、当時ドイツ留学中だった日本人 <strong>坂本良隆</strong>（当時34歳）が感銘を受け、ソプラノ・アルト・テナーを日本に持ち帰った。坂本は<strong>日本管楽器株式会社（後のヤマハ株式会社）</strong>に働きかけ製造がはじまった。
+                            </p>
+                            <p class="text-xs text-slate-500">※坂本良隆：1925年ベルリン音楽大学指揮科卒。ヒンデミットや山田耕筰らに師事。中央大学校歌、岩手県立盛岡第四高等学校校歌、巣鴨中学校・高等学校学園歌、狛江市立狛江第三小学校校歌などを手掛けた。</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- プリント6枚目：打楽器（前編） -->
+                <article id="sheet-6" class="bg-white dark:bg-slate-800 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-700 shadow-sm space-y-6">
+                    <div class="border-b-2 border-slate-800 dark:border-slate-500 pb-2">
+                        <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400">プリント 6枚目</span>
+                        <h3 class="text-xl font-extrabold">🥁 オーケストラで使う楽器 〜たたいて音を出す楽器：打楽器（前編）〜</h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+                        <div class="space-y-4">
+                            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 space-y-2">
+                                <div class="font-bold text-base">① <span class="blank-slot" onclick="toggleSingleBlank(this)">ティンパニ</span></div>
+                                <ul class="list-disc list-inside space-y-1.5 text-slate-700 dark:text-slate-300">
+                                    <li>鼓面は従来は ② <span class="blank-slot" onclick="toggleSingleBlank(this)">皮（牛・羊）</span> で作られていたが、現在は樹脂製のものも多い（樹脂製は気温や湿度により音程を左右されにくいので現代曲に向いている）。</li>
+                                    <li>通常、予めそれぞれチューニングしたものを並べて使用し、足元の ③ <span class="blank-slot" onclick="toggleSingleBlank(this)">ペダル</span> を操作することにより更に細かく音を変えることができる。</li>
+                                    <li>軍楽太鼓として使われていた ④ <span class="blank-slot" onclick="toggleSingleBlank(this)">ナッカーラ</span> と呼ばれる鍋底状の楽器を先祖とする（15世紀のヨーロッパではトランペットと共に騎馬軍楽隊の中心に位置づけられ、17世紀半ばにオーケストラへ）。</li>
+                                </ul>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700">
+                                <div class="font-bold text-base">⑤ <span class="blank-slot" onclick="toggleSingleBlank(this)">シンバル</span></div>
+                                <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">2枚を打ち合わせる合わせシンバルや、スタンドに吊るしてばちで叩くサスペンデッド・シンバルなどがある。</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700">
+                                    <div class="font-bold text-base">⑥ <span class="blank-slot" onclick="toggleSingleBlank(this)">バスドラム</span></div>
+                                    <p class="text-xs text-slate-500 mt-1">大太鼓。重厚な低音を響かせる。</p>
+                                </div>
+                                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700">
+                                    <div class="font-bold text-base">⑦ <span class="blank-slot" onclick="toggleSingleBlank(this)">タムタム</span></div>
+                                    <p class="text-xs text-slate-500 mt-1">銅鑼（どら）。音程のない金属円盤。</p>
+                                </div>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 space-y-2">
+                                <div class="font-bold text-base">⑧ <span class="blank-slot" onclick="toggleSingleBlank(this)">スネアドラム</span></div>
+                                <ul class="list-disc list-inside space-y-1.5 text-slate-700 dark:text-slate-300">
+                                    <li>底面に ⑨ <span class="blank-slot" onclick="toggleSingleBlank(this)">響き線</span>（英：snare wire）が張られている。</li>
+                                    <li>他の両面太鼓と違い、裏側に打面と比べてきわめて薄い鼓膜を用いることが特徴で、響線の効果を高めるよう工夫されている。</li>
+                                </ul>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800 space-y-1">
+                                <div class="font-bold text-base">⑩ <span class="blank-slot" onclick="toggleSingleBlank(this)">チェレスタ</span></div>
+                                <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300">内側に鉄琴に似た金属製の音板が音階的に並んでいて、鍵盤を弾いてそれをハンマーで叩いて音を出す楽器。</p>
+                                <div class="pt-2 text-xs font-bold text-rose-600 dark:text-rose-400">〜ここまで（①ティンパニ〜⑩チェレスタ）が、《ボレロ》に登場する打楽器〜</div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- プリント7枚目：打楽器（後編） -->
+                <article id="sheet-7" class="bg-white dark:bg-slate-800 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-700 shadow-sm space-y-6">
+                    <div class="border-b-2 border-slate-800 dark:border-slate-500 pb-2">
+                        <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400">プリント 7枚目</span>
+                        <h3 class="text-xl font-extrabold">🎹 打楽器（後編：鍵盤打楽器）</h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 space-y-2">
+                            <div class="font-bold text-base">⑪ <span class="blank-slot" onclick="toggleSingleBlank(this)">マリンバ</span></div>
+                            <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+                                木製の音板を鍵盤状に並べ、下に共鳴管を取り付けた大型の木琴。<strong>マレット</strong>（ティンパニの“ばち”もマレットと呼ぶ）で叩いて演奏する。
+                            </p>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 space-y-2">
+                            <div class="font-bold text-base">⑫ <span class="blank-slot" onclick="toggleSingleBlank(this)">グロッケンシュピール</span></div>
+                            <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+                                金属製の音板を鍵盤状に並べた鉄琴。澄んだ高音が特徴。
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+
+        <!-- ==================== クイズ演習画面 ==================== -->
+        <div id="quiz-view" class="hidden fade-in max-w-3xl mx-auto">
+            <!-- トップナビゲーション -->
+            <div class="flex items-center justify-between mb-4">
+                <button onclick="confirmAndNavigate('home')" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                    カテゴリ一覧へ戻る
+                </button>
+                <div class="flex items-center gap-3">
+                    <span id="quiz-mode-badge" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200"></span>
+                    <span class="text-sm font-bold text-slate-700 dark:text-slate-200">
+                        <span id="current-q-num">1</span> / <span id="total-q-num">10</span>
+                    </span>
+                </div>
+            </div>
+
+            <!-- 進捗バー -->
+            <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-2 mb-6 overflow-hidden">
+                <div id="quiz-progress-bar" class="bg-indigo-600 h-2 rounded-full transition-all duration-300" style="width: 10%"></div>
+            </div>
+
+            <!-- 問題カード -->
+            <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 p-6 sm:p-8">
+                <!-- 問題メタ情報 -->
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div class="flex items-center gap-2">
+                        <span id="q-category-tag" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300"></span>
+                        <span id="q-type-tag" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-300"></span>
+                    </div>
+                    <button onclick="toggleBookmarkCurrent()" id="bookmark-btn" class="text-xs font-medium px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-600 hover:bg-amber-50 dark:hover:bg-amber-900/30 transition flex items-center gap-1">
+                        <span id="bookmark-icon">☆</span>
+                        <span>復習リストに追加</span>
+                    </button>
+                </div>
+
+                <!-- 問題文 -->
+                <div id="q-text" class="text-base sm:text-lg font-bold leading-relaxed mb-5 text-slate-800 dark:text-slate-100"></div>
+
+                <!-- SVG図表エリア -->
+                <div id="q-visual-container" class="hidden my-5 flex justify-center">
+                    <div id="q-visual" class="p-4 bg-slate-50 dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-700 flex flex-col items-center"></div>
+                </div>
+
+                <!-- 回答エリア -->
+                <div id="answer-area" class="space-y-3 mt-4"></div>
+
+                <!-- 判定・解説エリア -->
+                <div id="feedback-area" class="hidden mt-6 pt-6 border-t border-slate-200 dark:border-slate-700 fade-in">
+                    <div id="feedback-banner" class="p-4 rounded-xl mb-4 flex items-start gap-3">
+                        <div id="feedback-icon" class="text-xl font-bold mt-0.5"></div>
+                        <div>
+                            <h4 id="feedback-title" class="font-bold text-base"></h4>
+                            <p id="feedback-correct-answer" class="text-sm mt-1 font-semibold"></p>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 dark:bg-slate-900/70 rounded-xl p-4 border border-slate-200 dark:border-slate-700">
+                        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 block mb-1">解説・プリントのポイント</span>
+                        <p id="feedback-explanation" class="text-sm leading-relaxed text-slate-700 dark:text-slate-300"></p>
+                    </div>
+
+                    <div class="mt-6 flex justify-end">
+                        <button onclick="nextQuestion()" id="next-btn" class="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm rounded-xl shadow-md transition flex items-center gap-2">
+                            <span>次の問題へ</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 結果画面 ==================== -->
+        <div id="result-view" class="hidden fade-in max-w-2xl mx-auto">
+            <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-md border border-slate-200 dark:border-slate-700 p-8 text-center">
+                <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-3xl font-bold">
+                    ♪
+                </div>
+                <h2 class="text-2xl font-bold mb-1">演習完了！</h2>
+                <p id="result-subtitle" class="text-sm text-slate-500 dark:text-slate-400 mb-6"></p>
+
+                <div class="bg-slate-50 dark:bg-slate-900/60 rounded-2xl p-6 mb-6 border border-slate-200 dark:border-slate-700">
+                    <div class="text-sm text-slate-500 dark:text-slate-400 mb-1">正答率・スコア</div>
+                    <div class="text-4xl font-extrabold text-indigo-600 dark:text-indigo-400">
+                        <span id="result-score">0</span> <span class="text-xl font-semibold text-slate-500">/ <span id="result-total">0</span> 問</span>
+                    </div>
+                    <div id="result-percentage" class="text-sm font-bold mt-2 text-slate-700 dark:text-slate-300"></div>
+                </div>
+
+                <!-- 間違えた問題リスト -->
+                <div id="result-mistakes-section" class="text-left mb-6 hidden">
+                    <h3 class="text-sm font-bold text-slate-700 dark:text-slate-200 mb-3">今回間違えた問題（自動で復習リストに保存されました）</h3>
+                    <div id="result-mistakes-list" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-3">
+                    <button onclick="goHome()" class="px-6 py-3 bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 font-bold text-sm rounded-xl transition">
+                        ホームへ戻る
+                    </button>
+                    <button onclick="retryMistakes()" id="retry-mistakes-btn" class="hidden px-6 py-3 bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm rounded-xl shadow transition">
+                        間違えた問題だけ再挑戦
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- 確認ダイアログモーダル -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 hidden opacity-0 transition-opacity duration-200">
+        <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 max-w-md w-full shadow-2xl border border-slate-200 dark:border-slate-700 transform scale-95 transition-transform duration-200" id="confirm-modal-box">
+            <h3 class="text-lg font-bold text-slate-800 dark:text-slate-100 mb-2">移動の確認</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mb-6 leading-relaxed">本当に移動しますか？現在の演習の進捗はリセットされます。</p>
+            <div class="flex justify-end gap-3">
+                <button onclick="closeConfirmModal(false)" class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 font-semibold text-sm hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+                    いいえ
+                </button>
+                <button onclick="closeConfirmModal(true)" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow transition">
+                    はい
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- カスタム通知トースト -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-800 dark:bg-slate-700 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg pointer-events-none"></div>
+
+    <script>
+        // ==========================================
+        // 一般問題データベース（全100問：プリント記載内容のみで構成）
+        // ==========================================
+        const GENERAL_QUESTIONS = [
+            // --- 第1章：金管楽器（20問） ---
+            { id: 'mg1_1', group: 'general', category: '第1章：金管楽器', type: 'text', question: 'プリント1枚目①の金管楽器の名前を答えよ。（カタカナ6文字）', answer: 'トランペット', accept: ['トランペット'], explanation: 'プリント1枚目①はトランペットです。' },
+            { id: 'mg1_2', group: 'general', category: '第1章：金管楽器', type: 'text', question: 'トランペットなどで口を当て、唇を震わせて音を出す部品を何というか。（カタカナ6文字）', answer: 'マウスピース', accept: ['マウスピース'], explanation: 'プリント1枚目②はマウスピースです。' },
+            { id: 'mg1_3', group: 'general', category: '第1章：金管楽器', type: 'text', question: 'プリント1枚目左上の手書きメモにある、トランペットのベルの内にはめる弱音器を何というか。（カタカナ4文字）', answer: 'ミュート', accept: ['ミュート'], explanation: 'プリント1枚目左上の手書きメモに「ベルの内にはめるやつ ミュート」とあります。' },
+            { id: 'mg1_4', group: 'general', category: '第1章：金管楽器', type: 'choice', question: 'トランペットの起源はどれくらい過去にさかのぼるとプリントに記載されているか。', choices: ['数千年もの過去', '約50年前', '19世紀半ば', '20世紀初頭'], answer: '数千年もの過去', explanation: 'プリント1枚目に「トランペットの起源は、数千年もの過去にさかのぼる。」とあります。' },
+            { id: 'mg1_5', group: 'general', category: '第1章：金管楽器', type: 'choice', question: '古代のトランペットが使われていた目的としてプリントに記載されているものはどれか。', choices: ['宗教的な儀式や呪術', '学校のチャイム代わり', 'オーケストラのチューニング', '工場の合図'], answer: '宗教的な儀式や呪術', explanation: 'プリント1枚目に「あらゆる大陸に存在し、宗教的な儀式や呪術に使われていたと考えられている。」とあります。' },
+            { id: 'mg1_6', group: 'general', category: '第1章：金管楽器', type: 'text', question: 'プリント1枚目③の、管を伸縮させて音を変える金管楽器の名前を答えよ。（カタカナ6文字）', answer: 'トロンボーン', accept: ['トロンボーン'], explanation: 'プリント1枚目③はトロンボーンです。' },
+            { id: 'mg1_7', group: 'general', category: '第1章：金管楽器', type: 'text', question: 'トロンボーンで伸縮させて音を変える部分を何というか。（カタカナ4文字）', answer: 'スライド', accept: ['スライド'], explanation: 'プリント1枚目④はスライドです。' },
+            { id: 'mg1_8', group: 'general', category: '第1章：金管楽器', type: 'text', question: 'プリント1枚目⑤の、ベルが後ろ向きについている金管楽器の名前を答えよ。（カタカナ3文字）', answer: 'ホルン', accept: ['ホルン'], explanation: 'プリント1枚目⑤はホルンです。' },
+            { id: 'mg1_9', group: 'general', category: '第1章：金管楽器', type: 'text', question: 'ホルンの起源となった楽器を何というか。（漢字2文字）', answer: '角笛', accept: ['角笛'], explanation: 'プリント1枚目⑥に「起源は角笛」とあります。' },
+            { id: 'mg1_10', group: 'general', category: '第1章：金管楽器', type: 'choice', question: '17世紀のフランスで、馬上の狩人が肩にかけて持てるように誕生したホルンを何というか。', choices: ['円環状の狩猟ホルン', 'スライドホルン', 'ペダルホルン', '木製ホルン'], answer: '円環状の狩猟ホルン', explanation: 'プリント1枚目に「17世紀のフランスでは馬上の狩人が肩にかけて持てるように円環状の狩猟ホルンが誕生した。」とあります。' },
+            { id: 'mg1_11', group: 'general', category: '第1章：金管楽器', type: 'ox', question: 'ホルンのベルが後ろ向きなのは、かつて馬上の狩人が角笛を肩に提げて持ち運んだため、ベルが後ろを向くことになったからである。', answer: '〇', explanation: '正しい。プリント1枚目右下の説明の通りです。' },
+            { id: 'mg1_12', group: 'general', category: '第1章：金管楽器', type: 'choice', question: '室内でホルンを演奏するとき、聴客に聴かせている音はどのような音か。', choices: ['ステージの後ろの壁に反射した音', '床の穴から伝わる音', '天井のマイクで拾った音', 'ベルを前に向けて直接当てた音'], answer: 'ステージの後ろの壁に反射した音', explanation: 'プリント1枚目に「ベルが後ろ向きだと室内ではホルンはステージの後ろの壁に反射した音を聴客に聴かせている。」とあります。' },
+            { id: 'mg1_13', group: 'general', category: '第1章：金管楽器', type: 'text', question: 'プリント1枚目⑦の大型の金管楽器の名前を答えよ。（カタカナ4文字）', answer: 'チューバ', accept: ['チューバ', 'テューバ'], explanation: 'プリント1枚目⑦はチューバ（テューバ）です。' },
+            { id: 'mg1_14', group: 'general', category: '第1章：金管楽器', type: 'text', question: 'プリント1枚目⑧にある、体に巻きつけて担ぐ形のチューバの仲間を何というか。（カタカナ6文字）', answer: 'スーザフォン', accept: ['スーザフォン'], explanation: 'プリント1枚目⑧はスーザフォンです。' },
+            { id: 'mg1_15', group: 'general', category: '第1章：金管楽器', type: 'text', question: 'プリント1枚目⑨にある、チューバの仲間である金管楽器を何というか。（カタカナ7文字）', answer: 'ユーフォニウム', accept: ['ユーフォニウム'], explanation: 'プリント1枚目⑨はユーフォニウムです。' },
+            { id: 'mg1_16', group: 'general', category: '第1章：金管楽器', type: 'choice', question: 'トランペット、トロンボーン、ホルン、チューバに共通してついている朝顔状の音の出口を何というか。', choices: ['ベル', '歌口', 'ボーカル', 'U字管'], answer: 'ベル', explanation: 'プリント1枚目の各楽器の図に共通して「ベル」と記されています。' },
+            { id: 'mg1_17', group: 'general', category: '第1章：金管楽器', type: 'ox', question: '金管楽器はすべて、マウスピースに口を当て、唇の振動によって音を出す楽器である。', answer: '〇', explanation: '正しい。プリント3枚目に「金管楽器……唇の振動によって音を出す」とあります。' },
+            { id: 'mg1_18', group: 'general', category: '第1章：金管楽器', type: 'choice', question: '円環状の狩猟ホルンが誕生したのは何世紀のどこの国か。', choices: ['17世紀のフランス', '19世紀のドイツ', '15世紀のイギリス', '20世紀の日本'], answer: '17世紀のフランス', explanation: 'プリント1枚目に「17世紀のフランスでは馬上の狩人が肩にかけて持てるように円環状の狩猟ホルンが誕生した。」とあります。' },
+            { id: 'mg1_19', group: 'general', category: '第1章：金管楽器', type: 'ox', question: 'ホルンはステージの後ろの壁に反射した音を聴かせているため、壁がどんな材質かでも音の印象が変わる。', answer: '〇', explanation: '正しい。プリント1枚目右下の記述そのままです。' },
+            { id: 'mg1_20', group: 'general', category: '第1章：金管楽器', type: 'choice', question: '次のうち、プリント1枚目に「チューバの仲間」として載っている2つの楽器はどれか。', choices: ['スーザフォンとユーフォニウム', 'ピッコロとオーボエ・ダモーレ', '小クラリネットとバスクラリネット', 'ナッカーラとタムタム'], answer: 'スーザフォンとユーフォニウム', explanation: 'プリント1枚目右下に⑧スーザフォン、⑨ユーフォニウムが載っています。' },
+
+            // --- 第2章：木管楽器（25問） ---
+            { id: 'mg2_1', group: 'general', category: '第2章：木管楽器', type: 'text', question: 'プリント2枚目①の、横向きに構えて吹く木管楽器の名前を答えよ。（カタカナ4文字）', answer: 'フルート', accept: ['フルート'], explanation: 'プリント2枚目①はフルートです。' },
+            { id: 'mg2_2', group: 'general', category: '第2章：木管楽器', type: 'text', question: 'フルートで下唇を当てる部品を何というか。（カタカナ7文字）', answer: 'リッププレート', accept: ['リッププレート', 'リップ・プレート'], explanation: 'プリント2枚目②はリッププレートです。' },
+            { id: 'mg2_3', group: 'general', category: '第2章：木管楽器', type: 'text', question: 'フルートで息を吹き込む穴を何というか。（漢字2文字）', answer: '歌口', accept: ['歌口'], explanation: 'プリント2枚目③は歌口です。' },
+            { id: 'mg2_4', group: 'general', category: '第2章：木管楽器', type: 'text', question: 'フルートと同じ指使いで1オクターヴ高い音が出る楽器を何というか。（カタカナ4文字）', answer: 'ピッコロ', accept: ['ピッコロ'], explanation: 'プリント2枚目④はピッコロです。' },
+            { id: 'mg2_5', group: 'general', category: '第2章：木管楽器', type: 'choice', question: 'プリント2枚目の囲み記事「ひそかなおしゃれ」によると、フルートのリッププレートの装飾にはどのような役割もあるか。', choices: ['演奏中に唇が滑るのを防ぐ役割', '音を1オクターヴ下げる役割', 'リードを固定する役割', 'キーの数を増やす役割'], answer: '演奏中に唇が滑るのを防ぐ役割', explanation: 'プリント2枚目上部に「演奏中に唇が滑るのを防ぐ役割もある。」とあります。' },
+            { id: 'mg2_6', group: 'general', category: '第2章：木管楽器', type: 'text', question: 'プリント2枚目⑤の、葦（あし）を削ったダブルリードを使う木管楽器の名前を答えよ。（カタカナ4文字）', answer: 'オーボエ', accept: ['オーボエ'], explanation: 'プリント2枚目⑤はオーボエです。' },
+            { id: 'mg2_7', group: 'general', category: '第2章：木管楽器', type: 'text', question: 'オーボエなどの吹き口に取り付ける、葦（あし）の一種の素材を薄く削った部品を何というか。（カタカナ3文字）', answer: 'リード', accept: ['リード'], explanation: 'プリント2枚目⑥はリードです。' },
+            { id: 'mg2_8', group: 'general', category: '第2章：木管楽器', type: 'choice', question: 'オーボエのリードを演奏前に水に浸けて湿らせる目安はどれくらいか。', choices: ['ぬるま湯に2〜3分', '冷水に1時間', '熱湯に30分', '水に浸けてはいけない'], answer: 'ぬるま湯に2〜3分', explanation: 'プリント2枚目に「目安はぬるま湯に2〜3分。」と記載されています。' },
+            { id: 'mg2_9', group: 'general', category: '第2章：木管楽器', type: 'text', question: 'オーボエの仲間として《ボレロ》に出てくる楽器を何というか。（カタカナ8文字・中黒含む）', answer: 'オーボエ・ダモーレ', accept: ['オーボエ・ダモーレ', 'オーボエダモーレ'], explanation: 'プリント2枚目⑦はオーボエ・ダモーレです。' },
+            { id: 'mg2_10', group: 'general', category: '第2章：木管楽器', type: 'text', question: 'オーボエはオーケストラの何の標準音を担当するか。（カタカナ6文字）', answer: 'チューニング', accept: ['チューニング'], explanation: 'プリント2枚目⑧に「オーボエは、オーケストラのチューニングの標準音を担当する。」とあります。' },
+            { id: 'mg2_11', group: 'general', category: '第2章：木管楽器', type: 'text', question: 'プリント2枚目⑩の、黒い管体とラッパ状のベルをもつシングルリードの木管楽器を何というか。（カタカナ6文字）', answer: 'クラリネット', accept: ['クラリネット'], explanation: 'プリント2枚目⑩はクラリネットです。' },
+            { id: 'mg2_12', group: 'general', category: '第2章：木管楽器', type: 'text', question: 'クラリネットなどでリードをマウスピースに固定する留め具を何というか。（カタカナ5文字）', answer: 'リガチャー', accept: ['リガチャー'], explanation: 'プリント2枚目⑪はリガチャーです。' },
+            { id: 'mg2_13', group: 'general', category: '第2章：木管楽器', type: 'choice', question: 'リガチャーには古くは何が使われていたとプリントに記載されているか。', choices: ['紐（ひも）', '輪ゴム', '針金', '接着剤'], answer: '紐（ひも）', explanation: 'プリント2枚目に「リガチャーは、古くは紐が使われていたが、現在はベルト状の皮や人造皮革、金属製などが一般的」とあります。' },
+            { id: 'mg2_14', group: 'general', category: '第2章：木管楽器', type: 'text', question: 'プリント2枚目⑫にある、E♭クラリネットの別名を何というか。（漢字1文字＋カタカナ6文字）', answer: '小クラリネット', accept: ['小クラリネット'], explanation: 'プリント2枚目⑫は小クラリネットです。' },
+            { id: 'mg2_15', group: 'general', category: '第2章：木管楽器', type: 'choice', question: 'プリント2枚目の比較表によると、オーボエとクラリネットの「その1：吹き口の形」の違いは何か。', choices: ['オーボエはリードをそのまま装着し、クラリネットはリードをマウスピースに装着する', 'オーボエはマウスピースに装着し、クラリネットはそのまま装着する', '両方とも歌口から直接息を吹き込む', '両方ともボーカルという金属管に装着する'], answer: 'オーボエはリードをそのまま装着し、クラリネットはリードをマウスピースに装着する', explanation: 'プリント2枚目右下の比較表「その1：吹き口の形」そのままの記述です。' },
+            { id: 'mg2_16', group: 'general', category: '第2章：木管楽器', type: 'text', question: 'プリント3枚目⑮の、長い管を二つ折りにした木管楽器の名前を答えよ。（カタカナ5文字）', answer: 'ファゴット', accept: ['ファゴット'], explanation: 'プリント3枚目⑮はファゴットです。' },
+            { id: 'mg2_17', group: 'general', category: '第2章：木管楽器', type: 'text', question: 'ファゴットでリードを装着するS字型の吹き口を何というか。（カタカナ4文字）', answer: 'ボーカル', accept: ['ボーカル', 'クルーク', 'ボーカル（クルーク）'], explanation: 'プリント3枚目⑯に「ボーカル（クルーク）という吹き口にリードを装着する。」とあります。' },
+            { id: 'mg2_18', group: 'general', category: '第2章：木管楽器', type: 'text', question: 'ファゴットの長い管の折り返しの場所にあるUの字型の金属部分を何というか。（半角英字1文字＋漢字2文字）', answer: 'U字管', accept: ['U字管', 'Ｕ字管'], explanation: 'プリント3枚目⑰はU字管です。' },
+            { id: 'mg2_19', group: 'general', category: '第2章：木管楽器', type: 'text', question: 'プリント3枚目⑱の、19世紀に発明された木管楽器の名前を答えよ。（カタカナ6文字）', answer: 'サクソフォン', accept: ['サクソフォン', 'サックス'], explanation: 'プリント3枚目⑱はサクソフォンです。' },
+            { id: 'mg2_20', group: 'general', category: '第2章：木管楽器', type: 'text', question: 'サクソフォンを発明した人物の名前を答えよ。（カタカナ9文字・中黒含む）', answer: 'アドルフ・サックス', accept: ['アドルフ・サックス', 'アドルフサックス'], explanation: 'プリント3枚目⑲はアドルフ・サックスです。' },
+            { id: 'mg2_21', group: 'general', category: '第2章：木管楽器', type: 'calc', question: '現在主に使用されているサクソフォンは何種類あるか。（数字のみ）', answer: '6', accept: ['6', '6種類'], explanation: 'ソプラニーノ、ソプラノ、アルト、テナー、バリトン、バスの6種類です。' },
+            { id: 'mg2_22', group: 'general', category: '第2章：木管楽器', type: 'choice', question: 'ラヴェル《ボレロ》で使用されていたサクソフォンはどれか。', choices: ['テナーサクソフォンとソプラノサクソフォン', 'アルトサクソフォンとバリトンサクソフォン', 'バスサクソフォンとアルトサクソフォン', 'ソプラニーノサクソフォンのみ'], answer: 'テナーサクソフォンとソプラノサクソフォン', explanation: 'プリント3枚目に「『ボレロ』で使用されていたのはテナーサクソフォンと、ソプラノサクソフォン。」とあります。' },
+            { id: 'mg2_23', group: 'general', category: '第2章：木管楽器', type: 'choice', question: '木管楽器の定義（音を出す原理）としてプリント3枚目に書かれているものはどれか。', choices: ['唇の振動によらない方法で音を出す', '唇の振動によって音を出す', '木で作られている楽器である', 'たたいて音を出す'], answer: '唇の振動によらない方法で音を出す', explanation: 'プリント3枚目に「木管楽器……唇の振動によらない方法で音を出す」と記載されています。' },
+            { id: 'mg2_24', group: 'general', category: '第2章：木管楽器', type: 'ox', question: 'オーボエは葦のリードを作るだけでも大変で、演奏前には一度吹いてみて、また少し削る、細かい傷をつけるなどの微調整をしてやっと演奏することができる。', answer: '〇', explanation: '正しい。プリント2枚目左下の解説文そのままの記述です。' },
+            { id: 'mg2_25', group: 'general', category: '第2章：木管楽器', type: 'choice', question: 'プリント2枚目に「見慣れない人にとってはオーボエと間違えやすいので注意」と書かれている楽器はどれか。', choices: ['クラリネット', 'フルート', 'トランペット', 'ホルン'], answer: 'クラリネット', explanation: 'プリント2枚目右上のクラリネットの欄に記載されています。' },
+
+            // --- 第3章：リコーダーの種類と奏法（20問） ---
+            { id: 'mg3_1', group: 'general', category: '第3章：リコーダーの種類と奏法', type: 'calc', question: 'プリント4枚目に載っているリコーダーの種類は全部で何種類あるか。（数字のみ）', answer: '8', accept: ['8', '8種類'], explanation: 'コントラバスからクライネソプラニーノまで全8種類です。' },
+            { id: 'mg3_2', group: 'general', category: '第3章：リコーダーの種類と奏法', type: 'text', question: 'プリント4枚目①の、最も大きく低い音が出るリコーダーの名前を答えよ。（カタカナ6文字）', answer: 'コントラバス', accept: ['コントラバス', 'コントラバスリコーダー'], explanation: 'プリント4枚目①はコントラバスです。' },
+            { id: 'mg3_3', group: 'general', category: '第3章：リコーダーの種類と奏法', type: 'text', question: 'プリント4枚目②の、コントラバスの次に大きいリコーダーの名前を答えよ。（カタカナ6文字）', answer: 'グレートバス', accept: ['グレートバス', 'グレートバスリコーダー'], explanation: 'プリント4枚目②はグレートバスです。' },
+            { id: 'mg3_4', group: 'general', category: '第3章：リコーダーの種類と奏法', type: 'text', question: 'プリント4枚目③のリコーダーの名前を答えよ。（カタカナ2文字）', answer: 'バス', accept: ['バス', 'バスリコーダー'], explanation: 'プリント4枚目③はバスです。' },
+            { id: 'mg3_5', group: 'general', category: '第3章：リコーダーの種類と奏法', type: 'text', question: 'プリント4枚目④の、アルトより1つ大きいリコーダーの名前を答えよ。（カタカナ4文字）', answer: 'テノール', accept: ['テノール', 'テノールリコーダー'], explanation: 'プリント4枚目④はテノールです。' },
+            { id: 'mg3_6', group: 'general', category: '第3章：リコーダーの種類と奏法', type: 'text', question: 'プリント4枚目⑤の、学校教育で扱う2種類のうち大きい方のリコーダーを何というか。（カタカナ3文字）', answer: 'アルト', accept: ['アルト', 'アルトリコーダー'], explanation: 'プリント4枚目⑤はアルトです。' },
+            { id: 'mg3_7', group: 'general', category: '第3章：リコーダーの種類と奏法', type: 'text', question: 'プリント4枚目⑥の、学校教育で扱う2種類のうち小さい方のリコーダーを何というか。（カタカナ4文字）', answer: 'ソプラノ', accept: ['ソプラノ', 'ソプラノリコーダー'], explanation: 'プリント4枚目⑥はソプラノです。' },
+            { id: 'mg3_8', group: 'general', category: '第3章：リコーダーの種類と奏法', type: 'text', question: 'プリント4枚目⑦の、ソプラノより小さいリコーダーの名前を答えよ。（カタカナ6文字）', answer: 'ソプラニーノ', accept: ['ソプラニーノ', 'ソプラニーノリコーダー'], explanation: 'プリント4枚目⑦はソプラニーノです。' },
+            { id: 'mg3_9', group: 'general', category: '第3章：リコーダーの種類と奏法', type: 'text', question: 'プリント4枚目⑧の、最も小さく高い音が出るリコーダーの名前を答えよ。（カタカナ10文字）', answer: 'クライネソプラニーノ', accept: ['クライネソプラニーノ', 'クライネ・ソプラニーノ'], explanation: 'プリント4枚目⑧はクライネソプラニーノです。' },
+            { id: 'mg3_10', group: 'general', category: '第3章：リコーダーの種類と奏法', type: 'choice', question: 'プリント4枚目で「学校教育で扱う2種類」として括られているリコーダーはどれか。', choices: ['アルトとソプラノ', 'テノールとバス', 'ソプラニーノとアルト', 'コントラバスとソプラノ'], answer: 'アルトとソプラノ', explanation: 'プリント4枚目上部に「学校教育で扱う2種類：⑤アルト、⑥ソプラノ」と示されています。' },
+            { id: 'mg3_11', group: 'general', category: '第3章：リコーダーの種類と奏法', type: 'calc', question: 'リコーダーの指番号で、「左手の親指」が押さえる裏穴の番号はいくつか。（数字のみ）', answer: '0', accept: ['0'], explanation: '左手の親指は「0」です。' },
+            { id: 'mg3_12', group: 'general', category: '第3章：リコーダーの種類と奏法', type: 'calc', question: 'リコーダーの指番号で、「左手の人さし指」が押さえる穴の番号はいくつか。（数字のみ）', answer: '1', accept: ['1'], explanation: '左手の人さし指は「1」です。' },
+            { id: 'mg3_13', group: 'general', category: '第3章：リコーダーの種類と奏法', type: 'calc', question: 'リコーダーの指番号で、「左手中指」が押さえる穴の番号はいくつか。（数字のみ）', answer: '2', accept: ['2'], explanation: '左手中指は「2」です。' },
+            { id: 'mg3_14', group: 'general', category: '第3章：リコーダーの種類と奏法', type: 'calc', question: 'リコーダーの指番号で、「左手薬指」が押さえる穴の番号はいくつか。（数字のみ）', answer: '3', accept: ['3'], explanation: '左手薬指は「3」です。' },
+            { id: 'mg3_15', group: 'general', category: '第3章：リコーダーの種類と奏法', type: 'calc', question: 'リコーダーの指番号で、「右手の人さし指」が押さえる穴の番号はいくつか。（数字のみ）', answer: '4', accept: ['4'], explanation: '右手の人さし指は「4」です。' },
+            { id: 'mg3_16', group: 'general', category: '第3章：リコーダーの種類と奏法', type: 'calc', question: 'リコーダーの指番号で、「右手中指」が押さえる穴の番号はいくつか。（数字のみ）', answer: '5', accept: ['5'], explanation: '右手中指は「5」です。' },
+            { id: 'mg3_17', group: 'general', category: '第3章：リコーダーの種類と奏法', type: 'calc', question: 'リコーダーの指番号で、「右手薬指」が押さえる穴の番号はいくつか。（数字のみ）', answer: '6', accept: ['6'], explanation: '右手薬指は「6」です。' },
+            { id: 'mg3_18', group: 'general', category: '第3章：リコーダーの種類と奏法', type: 'calc', question: 'リコーダーの指番号で、「右手小指」が押さえる穴の番号はいくつか。（数字のみ）', answer: '7', accept: ['7'], explanation: '右手小指は「7」です。' },
+            { id: 'mg3_19', group: 'general', category: '第3章：リコーダーの種類と奏法', type: 'text', question: 'リコーダーの音を出したり止めたりする舌の動きのことを何というか。（カタカナ5文字）', answer: 'タンギング', accept: ['タンギング'], explanation: 'プリント4枚目右下に「リコーダー音を出したり止めたりする舌の動きのことをタンギングという。」とあります。' },
+            { id: 'mg3_20', group: 'general', category: '第3章：リコーダーの種類と奏法', type: 'ox', question: 'リコーダーの指穴は「トーンホール」とも呼ばれ、番号が決まっており、押さえるべき指も決まっている。', answer: '〇', explanation: '正しい。プリント4枚目左下の説明の通りです。' },
+
+            // --- 第4章：リコーダーの歴史と伝来（15問） ---
+            { id: 'mg4_1', group: 'general', category: '第4章：リコーダーの歴史と伝来', type: 'text', question: '15〜16世紀、現在のリコーダーの形として完成した時代区分を何というか。（カタカナ5文字）', answer: 'ルネサンス', accept: ['ルネサンス'], explanation: 'プリント5枚目①はルネサンスです。' },
+            { id: 'mg4_2', group: 'general', category: '第4章：リコーダーの歴史と伝来', type: 'text', question: '17世紀〜18世紀半ば、リコーダー全盛期となった時代区分を何というか。（カタカナ4文字）', answer: 'バロック', accept: ['バロック'], explanation: 'プリント5枚目②はバロックです。' },
+            { id: 'mg4_3', group: 'general', category: '第4章：リコーダーの歴史と伝来', type: 'text', question: 'バロック期に改良された、リコーダーの「継ぎ目」を何というか。（カタカナ5文字）', answer: 'ジョイント', accept: ['ジョイント'], explanation: 'プリント5枚目③はジョイントです。' },
+            { id: 'mg4_4', group: 'general', category: '第4章：リコーダーの歴史と伝来', type: 'text', question: 'バロック期にジョイントのある形に改良されたことで調整が可能になった「音の高さ」を何というか。（カタカナ3文字）', answer: 'ピッチ', accept: ['ピッチ'], explanation: 'プリント5枚目④はピッチです。' },
+            { id: 'mg4_5', group: 'general', category: '第4章：リコーダーの歴史と伝来', type: 'text', question: 'バロック期まで現在のフルートの原型である横笛は何と呼ばれていたか。（カタカナ11文字・中黒含む）', answer: 'フラウト・トラヴェルソ', accept: ['フラウト・トラヴェルソ', 'フラウトトラヴェルソ'], explanation: 'プリント5枚目⑤はフラウト・トラヴェルソです。' },
+            { id: 'mg4_6', group: 'general', category: '第4章：リコーダーの歴史と伝来', type: 'text', question: '18世紀半ば〜19世紀前半、リコーダーが次第に廃れ演奏機会が減った時代区分を何というか。（漢字3文字）', answer: '古典派', accept: ['古典派'], explanation: 'プリント5枚目⑥は古典派です。' },
+            { id: 'mg4_7', group: 'general', category: '第4章：リコーダーの歴史と伝来', type: 'text', question: '19世紀、リコーダーの演奏記録があまりない時代区分を何というか。（カタカナ3文字＋漢字1文字）', answer: 'ロマン派', accept: ['ロマン派'], explanation: 'プリント5枚目⑦はロマン派です。' },
+            { id: 'mg4_8', group: 'general', category: '第4章：リコーダーの歴史と伝来', type: 'text', question: '20世紀、優れたリコーダー奏者が誕生し教育楽器として再び広まった時代区分を何というか。（漢字3文字）', answer: '近現代', accept: ['近現代'], explanation: 'プリント5枚目⑧は近現代です。' },
+            { id: 'mg4_9', group: 'general', category: '第4章：リコーダーの歴史と伝来', type: 'choice', question: '19世紀末、古いリコーダーの設計図をもとに自分の手で楽器を製作し、20世紀におけるリコーダー復活のきっかけをつくった人物は誰か。', choices: ['アーノルド・ドルメッチ', '坂本良隆', 'アドルフ・サックス', 'ヴィヴァルディ'], answer: 'アーノルド・ドルメッチ', explanation: 'プリント5枚目右上に記載されているアーノルド・ドルメッチです。' },
+            { id: 'mg4_10', group: 'general', category: '第4章：リコーダーの歴史と伝来', type: 'choice', question: 'ドイツで製作された、ハ長調の演奏が容易で大量生産されたリコーダーの運指方式を何というか。', choices: ['ジャーマン式運指', 'バロック式運指', 'ルネサンス式運指', 'フレンチ式運指'], answer: 'ジャーマン式運指', explanation: 'プリント5枚目右側に「ドイツでハ長調の演奏が容易なジャーマン式運指のリコーダーが製作された。」とあります。' },
+            { id: 'mg4_11', group: 'general', category: '第4章：リコーダーの歴史と伝来', type: 'calc', question: '坂本良隆がベルリンオリンピックの祭典でリコーダーの演奏に感銘を受けたのは西暦何年か。（数字4桁）', answer: '1936', accept: ['1936', '1936年'], explanation: 'プリント5枚目に「1936年、ベルリンオリンピックのその祭典の中で、リコーダーが演奏された。」とあります。' },
+            { id: 'mg4_12', group: 'general', category: '第4章：リコーダーの歴史と伝来', type: 'text', question: '1936年のベルリンオリンピックでリコーダー演奏に感銘を受け、日本に持ち帰った人物の名前を答えよ。（漢字4文字）', answer: '坂本良隆', accept: ['坂本良隆'], explanation: 'プリント5枚目右下の人物、坂本良隆です。' },
+            { id: 'mg4_13', group: 'general', category: '第4章：リコーダーの歴史と伝来', type: 'choice', question: '坂本良隆がリコーダー制作を働きかけた「日本管楽器株式会社」は、後の何という会社か。', choices: ['ヤマハ株式会社', 'カワイ楽器', 'ローランド', 'ソニー'], answer: 'ヤマハ株式会社', explanation: 'プリント5枚目に「日本管楽器株式会社（後のヤマハ株式会社）に働きかけ、製造がはじまった。」とあります。' },
+            { id: 'mg4_14', group: 'general', category: '第4章：リコーダーの歴史と伝来', type: 'ox', question: 'ルネサンス期（15〜16世紀）には、リコーダーは独奏や合奏、歌や踊りの伴奏などで盛んに演奏されていた。', answer: '〇', explanation: '正しい。プリント5枚目の表の記述そのままです。' },
+            { id: 'mg4_15', group: 'general', category: '第4章：リコーダーの歴史と伝来', type: 'ox', question: 'バロック期まではリコーダーが「フルート」と呼ばれており、現在のフルートの原型である横笛は「フラウト・トラヴェルソ」と呼ばれていた。', answer: '〇', explanation: '正しい。プリント5枚目の表の記述そのままです。' },
+
+            // --- 第5章：打楽器（20問） ---
+            { id: 'mg5_1', group: 'general', category: '第5章：打楽器', type: 'text', question: 'プリント6枚目①の、音程をチューニングして並べて使う打楽器の名前を答えよ。（カタカナ5文字）', answer: 'ティンパニ', accept: ['ティンパニ'], explanation: 'プリント6枚目①はティンパニです。' },
+            { id: 'mg5_2', group: 'general', category: '第5章：打楽器', type: 'choice', question: 'ティンパニの鼓面は従来は何で作られていたか。', choices: ['皮（牛、羊）', '鉄板', '竹', 'ガラス'], answer: '皮（牛、羊）', explanation: 'プリント6枚目②に「鼓面は従来は皮（牛、羊）で作られていたが、現在は樹脂製のものも多い。」とあります。' },
+            { id: 'mg5_3', group: 'general', category: '第5章：打楽器', type: 'text', question: 'ティンパニの足元にあり、操作することで更に細かく音を変えることができる装置を何というか。（カタカナ3文字）', answer: 'ペダル', accept: ['ペダル'], explanation: 'プリント6枚目③はペダルです。' },
+            { id: 'mg5_4', group: 'general', category: '第5章：打楽器', type: 'text', question: 'ティンパニの先祖となった、軍楽太鼓として使われていた鍋底状の楽器を何というか。（カタカナ5文字）', answer: 'ナッカーラ', accept: ['ナッカーラ'], explanation: 'プリント6枚目④はナッカーラです。' },
+            { id: 'mg5_5', group: 'general', category: '第5章：打楽器', type: 'choice', question: 'ナッカーラは15世紀のヨーロッパでは何の楽器と共に騎馬軍楽隊の中心に位置づけられたか。', choices: ['トランペット', 'フルート', 'チェレスタ', 'リコーダー'], answer: 'トランペット', explanation: 'プリント6枚目に「15世紀のヨーロッパではトランペットと共に騎馬軍楽隊の中心に位置づけられた。」とあります。' },
+            { id: 'mg5_6', group: 'general', category: '第5章：打楽器', type: 'text', question: 'プリント6枚目⑤の打楽器の名前を答えよ。（カタカナ4文字）', answer: 'シンバル', accept: ['シンバル'], explanation: 'プリント6枚目⑤はシンバルです。' },
+            { id: 'mg5_7', group: 'general', category: '第5章：打楽器', type: 'text', question: 'プリント6枚目⑥の大太鼓の名称を答えよ。（カタカナ5文字）', answer: 'バスドラム', accept: ['バスドラム'], explanation: 'プリント6枚目⑥はバスドラムです。' },
+            { id: 'mg5_8', group: 'general', category: '第5章：打楽器', type: 'text', question: 'プリント6枚目⑦の円盤状の金属打楽器の名前を答えよ。（カタカナ4文字）', answer: 'タムタム', accept: ['タムタム'], explanation: 'プリント6枚目⑦はタムタムです。' },
+            { id: 'mg5_9', group: 'general', category: '第5章：打楽器', type: 'text', question: 'プリント6枚目⑧の小太鼓の名称を答えよ。（カタカナ6文字）', answer: 'スネアドラム', accept: ['スネアドラム'], explanation: 'プリント6枚目⑧はスネアドラムです。' },
+            { id: 'mg5_10', group: 'general', category: '第5章：打楽器', type: 'text', question: 'スネアドラムの底面に張られている、英語で snare wire という部品を何というか。（漢字2文字＋ひらがな1文字＋漢字1文字）', answer: '響き線', accept: ['響き線', '響線'], explanation: 'プリント6枚目⑨は響き線です。' },
+            { id: 'mg5_11', group: 'general', category: '第5章：打楽器', type: 'text', question: 'プリント6枚目⑩の、内側に鉄琴に似た金属製の音板が並びハンマーで叩いて音を出す楽器を何というか。（カタカナ5文字）', answer: 'チェレスタ', accept: ['チェレスタ'], explanation: 'プリント6枚目⑩はチェレスタです。' },
+            { id: 'mg5_12', group: 'general', category: '第5章：打楽器', type: 'text', question: 'プリント7枚目⑪の大型の木琴のような打楽器の名前を答えよ。（カタカナ4文字）', answer: 'マリンバ', accept: ['マリンバ'], explanation: 'プリント7枚目⑪はマリンバです。' },
+            { id: 'mg5_13', group: 'general', category: '第5章：打楽器', type: 'text', question: 'プリント7枚目⑫の鉄琴の名称を答えよ。（カタカナ11文字）', answer: 'グロッケンシュピール', accept: ['グロッケンシュピール'], explanation: 'プリント7枚目⑫はグロッケンシュピールです。' },
+            { id: 'mg5_14', group: 'general', category: '第5章：打楽器', type: 'text', question: 'マリンバやティンパニを叩く「ばち」のことを何というか。（カタカナ4文字）', answer: 'マレット', accept: ['マレット'], explanation: 'プリント7枚目の吹き出しに「マレット（ティンパニの“ばち”もマレットと呼ぶ）」とあります。' },
+            { id: 'mg5_15', group: 'general', category: '第5章：打楽器', type: 'ox', question: 'プリント6枚目にある①ティンパニから⑩チェレスタまでの打楽器が、《ボレロ》に登場する打楽器である。', answer: '〇', explanation: '正しい。プリント6枚目右下に「〜ここまでが、《ボレロ》に登場する打楽器〜」とあります。' },
+            { id: 'mg5_16', group: 'general', category: '第5章：打楽器', type: 'ox', question: 'ナッカーラは馬の胴の両脇に取り付ける楽器として発達し、17世紀半ばにはオーケストラに取り入れられた。', answer: '〇', explanation: '正しい。プリント6枚目左下の解説の通りです。' },
+            { id: 'mg5_17', group: 'general', category: '第5章：打楽器', type: 'choice', question: 'スネアドラムの裏側に使われている鼓膜の特徴としてプリントに記載されているものはどれか。', choices: ['打面と比べてきわめて薄い鼓膜を用いる', '打面よりも3倍厚い鼓膜を用いる', '金属製の鉄板を用いる', '裏側には鼓膜がない'], answer: '打面と比べてきわめて薄い鼓膜を用いる', explanation: 'プリント6枚目に「他の両面太鼓と違い、裏側に打面と比べてきわめて薄い鼓膜を用いることが特徴で、響線の効果を高めるよう工夫されている。」とあります。' },
+            { id: 'mg5_18', group: 'general', category: '第5章：打楽器', type: 'choice', question: 'スネアドラムは何用の太鼓から発展したものとプリントに記載されているか。', choices: ['軍楽用の太鼓', 'お祭り用の和太鼓', '教会用の鐘', '狩猟用の角笛'], answer: '軍楽用の太鼓', explanation: 'プリント6枚目に「バスドラム同様、軍楽用の太鼓から発展したもの。」とあります。' },
+            { id: 'mg5_19', group: 'general', category: '第5章：打楽器', type: 'choice', question: '次のうち、プリント7枚目に載っている2つの打楽器はどれか。', choices: ['マリンバとグロッケンシュピール', 'ティンパニとシンバル', 'バスドラムとタムタム', 'スネアドラムとチェレスタ'], answer: 'マリンバとグロッケンシュピール', explanation: 'プリント7枚目には⑪マリンバと⑫グロッケンシュピールが載っています。' },
+            { id: 'mg5_20', group: 'general', category: '第5章：打楽器', type: 'ox', question: 'ティンパニの樹脂製の鼓面は、気温や湿度により音程を左右されにくいので現代曲に向いているともいえる。', answer: '〇', explanation: '正しい。プリント6枚目左上の解説文そのままです。' }
+        ];
+
+        // ==========================================
+        // 応用問題データベース（全60問：プリント記載内容のみで構成）
+        // ==========================================
+        const APPLIED_QUESTIONS = [
+            // --- 応用1：楽器の構造・音響・分類の比較考察（20問） ---
+            { id: 'ma1_1', group: 'applied', category: '応用1：楽器構造と分類考察', type: 'choice', question: 'プリント3枚目の説明によると、木管楽器と金管楽器は何によって分類されるか。', choices: ['音を出す原理・仕組み（唇の振動によるか否か）', '楽器の材質（木製か金属製か）', '楽器の大きさと長さ', 'ベルが前向きか後ろ向きか'], answer: '音を出す原理・仕組み（唇の振動によるか否か）', explanation: 'プリント3枚目に「つい、材質で考えてしまいがちだが、木管・金管の分類は、音を出す原理、仕組みで分類される」と記載されています。' },
+            { id: 'ma1_2', group: 'applied', category: '応用1：楽器構造と分類考察', type: 'choice', question: 'プリント1枚目の記載によると、古代のトランペットに使われていた素材として誤っているものはどれか。', choices: ['プラスチック', '木・竹・樹皮', '粘土', '人骨・金属'], answer: 'プラスチック', explanation: 'プリント1枚目に「古代のトランペットは、素材も木、竹、樹皮、粘土、人骨、金属などさまざま」と記載されています。' },
+            { id: 'ma1_3', group: 'applied', category: '応用1：楽器構造と分類考察', type: 'choice', question: 'プリント2枚目にある「クラリネットとオーボエの3つの違い」のすべてが正しく記述されているものはどれか。', choices: ['その1（吹き口）：オーボエはリードをそのまま装着、クラリネットはマウスピースに装着 ／ その2（リード）：オーボエはダブル、クラリネットはシングル ／ その3（ベル）：クラリネットの方が大きく開いている', 'その1（吹き口）：両方マウスピースに装着 ／ その2（リード）：オーボエがシングル、クラリネットがダブル ／ その3（ベル）：オーボエの方が大きく開いている', 'その1（吹き口）：オーボエは歌口から吹く ／ その2（リード）：両方ダブル ／ その3（ベル）：同じ形', 'その1（吹き口）：クラリネットはボーカルに装着 ／ その2（リード）：両方シングル ／ その3（ベル）：ベルがない'], answer: 'その1（吹き口）：オーボエはリードをそのまま装着、クラリネットはマウスピースに装着 ／ その2（リード）：オーボエはダブル、クラリネットはシングル ／ その3（ベル）：クラリネットの方が大きく開いている', explanation: 'プリント2枚目右下の「クラリネットとオーボエの違い（その1：吹き口の形、その2：リードの種類が違う、その3：ベルの形状）」の内容です。' },
+            { id: 'ma1_4', group: 'applied', category: '応用1：楽器構造と分類考察', type: 'choice', question: 'プリント2枚目の記載によると、オーボエのリードを演奏前に水に浸けすぎるとどうなってしまうか。', choices: ['素材の成分が水に溶けだしてしまい、もう使えなくなる', 'リードが鉄のように硬くなってしまう', 'ダブルリードが1枚にくっついてしまう', '音が1オクターヴ低くなる'], answer: '素材の成分が水に溶けだしてしまい、もう使えなくなる', explanation: 'プリント2枚目左下に「ちなみに、水に浸けすぎると、素材の成分が水に溶けだしてしまい、もう使えない・・・。」と記載されています。' },
+            { id: 'ma1_5', group: 'applied', category: '応用1：楽器構造と分類考察', type: 'choice', question: 'プリント1枚目の記載によると、ホルンがステージの後ろの壁の材質によって音の印象が変わる理由は何か。', choices: ['ベルが後ろ向きだと室内ではステージの後ろの壁に反射した音を聴客に聴かせているから', '演奏者が壁に向かって後ろ向きに座るから', 'ベルが壁に直接くっついているから', 'マウスピースが後ろ向きについているから'], answer: 'ベルが後ろ向きだと室内ではステージの後ろの壁に反射した音を聴客に聴かせているから', explanation: 'プリント1枚目右下に「ベルが後ろ向きだと室内ではホルンはステージの後ろの壁に反射した音を聴客に聴かせている。したがって、壁がどんな材質かでも音の印象が変わる。」とあります。' },
+            { id: 'ma1_6', group: 'applied', category: '応用1：楽器構造と分類考察', type: 'choice', question: 'プリント3枚目の記載によると、サクソフォンとユーフォニアムがオーケストラで使われる機会があまりない理由は何か。', choices: ['いずれも19世紀に発明され、楽器類のなかでは比較的新しい楽器のため', 'どちらも木製で壊れやすいため', 'どちらも音が出しにくいため', 'どちらも1種類しかサイズがないため'], answer: 'いずれも19世紀に発明され、楽器類のなかでは比較的新しい楽器のため', explanation: 'プリント3枚目左下に「サクソフォンとユーフォニアムは、いずれも19世紀に発明され、楽器類のなかでは比較的新しい楽器のため、オーケストラで使われる機会はあまりない。」とあります。' },
+            { id: 'ma1_7', group: 'applied', category: '応用1：楽器構造と分類考察', type: 'choice', question: 'プリント3枚目の記載によると、ファゴットの構造上の特徴として正しい組み合わせはどれか。', choices: ['ボーカル（クルーク）という吹き口にリードを装着し、長い管を二つ折りにした折り返しの場所に「U字管」がある', 'マウスピースにシングルリードをリガチャーで固定する', 'リッププレートに下唇を当てて歌口に息を吹き込む', 'スライドを伸縮させて音を変える'], answer: 'ボーカル（クルーク）という吹き口にリードを装着し、長い管を二つ折りにした折り返しの場所に「U字管」がある', explanation: 'プリント3枚目左上のファゴットの解説そのままの内容です。' },
+            { id: 'ma1_8', group: 'applied', category: '応用1：楽器構造と分類考察', type: 'choice', question: 'プリント2枚目の記載によると、フルート演奏において唇の形にあうように削ることもある部品はどれか。', choices: ['リッププレート', '歌口', 'キー', 'ベル'], answer: 'リッププレート', explanation: 'プリント2枚目左上に「唇の形にあうようにリップ・プレートを削ることも。」と記載されています。' },
+            { id: 'ma1_9', group: 'applied', category: '応用1：楽器構造と分類考察', type: 'choice', question: 'プリント6枚目の記載によると、ティンパニの鼓面に「樹脂製」が多く使われる理由として記されている内容はどれか。', choices: ['気温や湿度により音程を左右されにくいので、現代曲に向いているから', '皮製よりもはるかに重いから', 'ペダルを使わなくても音が変わるから', '絶対に破れないから'], answer: '気温や湿度により音程を左右されにくいので、現代曲に向いているから', explanation: 'プリント6枚目左上に「樹脂製は気温や湿度により音程を左右されにくいので、現代曲に向いているともいえる。」と記載されています。' },
+            { id: 'ma1_10', group: 'applied', category: '応用1：楽器構造と分類考察', type: 'choice', question: 'プリント6枚目の記載によると、スネアドラムが他の両面太鼓と異なる構造上の特徴は何か。', choices: ['底面に響き線が張られており、裏側に打面と比べてきわめて薄い鼓膜を用いることで響線の効果を高めている', '底面に鼓膜がなく、片面だけに皮が張られている', '内部に金属製の音板が並んでいてハンマーで叩く', '足元のペダルで音程を変える'], answer: '底面に響き線が張られており、裏側に打面と比べてきわめて薄い鼓膜を用いることで響線の効果を高めている', explanation: 'プリント6枚目右側のスネアドラム解説の記述です。' },
+            { id: 'ma1_11', group: 'applied', category: '応用1：楽器構造と分類考察', type: 'choice', question: 'プリント6枚目・7枚目に載っている打楽器のうち、「金属製の音板」を叩いて音を出す楽器2つの組み合わせはどれか。', choices: ['チェレスタとグロッケンシュピール', 'マリンバとティンパニ', 'スネアドラムとバスドラム', 'シンバルとナッカーラ'], answer: 'チェレスタとグロッケンシュピール', explanation: 'チェレスタは「内側に鉄琴に似た金属製の音板」、グロッケンシュピールは金属製の音板をもつ鉄琴です。' },
+            { id: 'ma1_12', group: 'applied', category: '応用1：楽器構造と分類考察', type: 'choice', question: 'プリント2枚目の手書きメモによると、オーボエのフランス語での意味は何か。', choices: ['高い音の木', '低い音の金属', '曲がった角笛', '葦の笛'], answer: '高い音の木', explanation: 'プリント2枚目⑤オーボエの上に手書きで「意味：高い音の木」とメモされています。' },
+            { id: 'ma1_13', group: 'applied', category: '応用1：楽器構造と分類考察', type: 'ox', question: 'プリント2枚目の記載によると、オーボエのリードには最近は合成樹脂製のものも開発されているが、使用している奏者はなかなか見かけない。', answer: '〇', explanation: '正しい。プリント2枚目左下に「最近は、合成樹脂製のリードなども開発されているが、使用している奏者はなかなか見かけない。」と記載されています。' },
+            { id: 'ma1_14', group: 'applied', category: '応用1：楽器構造と分類考察', type: 'choice', question: 'プリント2枚目に挙げられている「フルートの大小さまざまな仲間」として記載されていないものはどれか。', choices: ['テナーフルート', 'ピッコロ', 'アルトフルート・バスフルート', 'コントラバスフルート'], answer: 'テナーフルート', explanation: 'プリント2枚目左上に「ピッコロや、アルトフルート、バスフルート、コントラバスフルートなど大小さまざまな仲間がある。」と記載されています。' },
+            { id: 'ma1_15', group: 'applied', category: '応用1：楽器構造と分類考察', type: 'choice', question: 'プリント2枚目の記載によると、クラリネットの仲間は約何種類ほどあると記されているか。', choices: ['約10種類ほど', '約2種類ほど', '約50種類ほど', '約100種類ほど'], answer: '約10種類ほど', explanation: 'プリント2枚目右上に「E♭クラリネット（小クラリネット）はじめ、アルトクラリネット、バスクラリネットなど、クラリネットの仲間は約10種類ほどある。」と記載されています。' },
+            { id: 'ma1_16', group: 'applied', category: '応用1：楽器構造と分類考察', type: 'ox', question: 'プリント7枚目の吹き出しによると、マリンバを叩くばちも、ティンパニのばちも、どちらも「マレット」と呼ぶ。', answer: '〇', explanation: '正しい。プリント7枚目に「マレット（ティンパニの“ばち”もマレットと呼ぶ）」と明記されています。' },
+            { id: 'ma1_17', group: 'applied', category: '応用1：楽器構造と分類考察', type: 'choice', question: 'プリント3枚目の記載によると、サクソフォンが現在一般的に使われている楽器の中で非常に珍しいとされる点は何か。', choices: ['発明した人（アドルフ・サックス）がはっきりしている楽器である点', '木と金属の両方で作られている点', 'オーケストラで主役を務める点', 'リードを使わずに音が出る点'], answer: '発明した人（アドルフ・サックス）がはっきりしている楽器である点', explanation: 'プリント3枚目左下に「現在一般的に使われている楽器の中では珍しく、発明した人がはっきりしている楽器。」と記載されています。' },
+            { id: 'ma1_18', group: 'applied', category: '応用1：楽器構造と分類考察', type: 'choice', question: 'プリント6枚目の記載によると、ティンパニのペダルについて正しい説明はどれか。', choices: ['音を変える方式（ペダルの操作の難易度）は、メーカーにより異なる', '世界中のどのメーカーでもペダルの仕組みは完全に同じである', 'ペダルを踏むとシンバルが鳴る', 'ペダルは使わずにスライドで音を変える'], answer: '音を変える方式（ペダルの操作の難易度）は、メーカーにより異なる', explanation: 'プリント6枚目左下に「音を変える方式（ペダルの操作の難易度）は、メーカーにより異なる。」と記載されています。' },
+            { id: 'ma1_19', group: 'applied', category: '応用1：楽器構造と分類考察', type: 'text', question: '現在主に使用されている6種類のサクソフォンのうち、最も小型の種類の名前を答えよ。（カタカナ6文字）', answer: 'ソプラニーノ', accept: ['ソプラニーノ', 'ソプラニーノサクソフォン'], explanation: 'プリント3枚目に「ソプラニーノ、ソプラノ、アルト、テナー、バリトン、バスの6種類」と記載されています。' },
+            { id: 'ma1_20', group: 'applied', category: '応用1：楽器構造と分類考察', type: 'choice', question: 'プリント6枚目の記載によると、スネアドラムの打面について正しい説明はどれか。', choices: ['本来は動物の皮であったが、今日では主にプラスチックフィルムが使われる', '現在でもすべて金属板が使われている', '現在でもすべて木製の板が使われている', '打面には響き線が10本張られている'], answer: '本来は動物の皮であったが、今日では主にプラスチックフィルムが使われる', explanation: 'プリント6枚目右側のスネアドラム解説に「打面は他の太鼓同様、本来は動物の皮であったが、今日では主にプラスチックフィルムが使われる。」と記載されています。' },
+
+            // --- 応用2：リコーダーの運指・歴史・人物の総合考察（20問） ---
+            { id: 'ma2_1', group: 'applied', category: '応用2：リコーダー運指と歴史', type: 'calc', question: 'プリント4枚目の指番号図において、「左手の薬指」の番号と「右手の小指」の番号を足すといくつになるか。（数字のみ）', answer: '10', accept: ['10'], explanation: '左手の薬指は「3」、右手の小指は「7」なので、3＋7＝10になります。' },
+            { id: 'ma2_2', group: 'applied', category: '応用2：リコーダー運指と歴史', type: 'calc', question: 'プリント4枚目の指番号図において、「左手の親指」の番号と「右手の人さし指」の番号を足すといくつになるか。（数字のみ）', answer: '4', accept: ['4'], explanation: '左手の親指は「0」、右手の人さし指は「4」なので、0＋4＝4になります。' },
+            { id: 'ma2_3', group: 'applied', category: '応用2：リコーダー運指と歴史', type: 'choice', question: 'プリント4枚目の吹き出し例にある「0, 1, 2, 3」を押さえるときに使う指の正しい組み合わせはどれか。', choices: ['左手の親指・人さし指・中指・薬指', '右手の人さし指・中指・薬指・小指', '左手の小指を含む4本', '両手の人さし指と中指'], answer: '左手の親指・人さし指・中指・薬指', explanation: '0＝左手親指、1＝左手人さし指、2＝左手中指、3＝左手薬指です。' },
+            { id: 'ma2_4', group: 'applied', category: '応用2：リコーダー運指と歴史', type: 'choice', question: 'プリント4枚目の指番号図において、「4, 5, 6, 7」を押さえるときに使う指の正しい組み合わせはどれか。', choices: ['右手の人さし指・中指・薬指・小指', '左手の親指・人さし指・中指・薬指', '右手の親指・人さし指・中指・薬指', '両手の薬指と小指'], answer: '右手の人さし指・中指・薬指・小指', explanation: '4＝右手人さし指、5＝右手中指、6＝右手薬指、7＝右手小指です。' },
+            { id: 'ma2_5', group: 'applied', category: '応用2：リコーダー運指と歴史', type: 'choice', question: 'プリント5枚目の表によると、バロック期にリコーダーが「ジョイント（継ぎ目）」のある形に改良されたことで何が可能になったか。', choices: ['ピッチ（音の高さ）の調整が可能になり、音域が広がった', '折りたたみ式にしてポケットに入れられるようになった', 'リードを装着できるようになった', '2人で同時に吹けるようになった'], answer: 'ピッチ（音の高さ）の調整が可能になり、音域が広がった', explanation: 'プリント5枚目に「ジョイント（継ぎ目）のある形に改良され、ピッチ（音の高さ）の調整が可能になり、音域が広がった。」とあります。' },
+            { id: 'ma2_6', group: 'applied', category: '応用2：リコーダー運指と歴史', type: 'choice', question: 'プリント5枚目の記載によると、バロック期までリコーダーと現在のフルートの原型はそれぞれ何と呼ばれていたか。', choices: ['リコーダーは「フルート」と呼ばれ、現在のフルートの原型である横笛は「フラウト・トラヴェルソ（バロック・フルート）」と呼ばれていた', '横笛が「リコーダー」と呼ばれ、縦笛が「フラウト・トラヴェルソ」と呼ばれていた', '両方とも「ピッコロ」と呼ばれていた', '両方とも「角笛」と呼ばれていた'], answer: 'リコーダーは「フルート」と呼ばれ、現在のフルートの原型である横笛は「フラウト・トラヴェルソ（バロック・フルート）」と呼ばれていた', explanation: 'プリント5枚目のバロック欄にそのまま記載されています。' },
+            { id: 'ma2_7', group: 'applied', category: '応用2：リコーダー運指と歴史', type: 'choice', question: 'プリント5枚目の「リコーダーの歴史」の時代区分を古い順に正しく並べたものはどれか。', choices: ['ルネサンス → バロック → 古典派 → ロマン派 → 近現代', 'バロック → ルネサンス → ロマン派 → 古典派 → 近現代', '古典派 → バロック → ルネサンス → 近現代 → ロマン派', 'ルネサンス → 古典派 → バロック → ロマン派 → 近現代'], answer: 'ルネサンス → バロック → 古典派 → ロマン派 → 近現代', explanation: '15〜16世紀ルネサンス→17〜18世紀半ばバロック→18世紀半ば〜19世紀前半古典派→19世紀ロマン派→20世紀近現代の順です。' },
+            { id: 'ma2_8', group: 'applied', category: '応用2：リコーダー運指と歴史', type: 'choice', question: 'プリント5枚目の表にある「古典派（18世紀半ば〜19世紀前半）」と「ロマン派（19世紀）」におけるリコーダーの様子として正しい組み合わせはどれか。', choices: ['古典派：次第に廃れ、演奏機会が減る ／ ロマン派：リコーダーの演奏記録はあまりない', '古典派：リコーダー全盛期！ ／ ロマン派：教育楽器として再び広まる', '古典派：現在の形として完成 ／ ロマン派：ジョイントのある形に改良される', '古典派：演奏記録はあまりない ／ ロマン派：独奏や合奏で盛んに演奏される'], answer: '古典派：次第に廃れ、演奏機会が減る ／ ロマン派：リコーダーの演奏記録はあまりない', explanation: 'プリント5枚目の表の記述そのままの組み合わせです。' },
+            { id: 'ma2_9', group: 'applied', category: '応用2：リコーダー運指と歴史', type: 'choice', question: 'プリント5枚目の記載によると、20世紀におけるリコーダー復活と日本への伝来の流れとして正しい順序はどれか。', choices: ['①息子のカールがリコーダーを紛失 → ②父アーノルド・ドルメッチが設計図をもとに自作 → ③ドイツでジャーマン式運指が製作・大量生産 → ④1936年ベルリン五輪で坂本良隆が感銘を受け日本へ持ち帰る → ⑤日本管楽器株式会社（後のヤマハ）が製造開始', '①坂本良隆がベルリン五輪で演奏 → ②カールが紛失 → ③ヤマハがドイツへ輸出 → ④ドルメッチが設計図を作成', '①ヤマハが発明 → ②バッハが作曲 → ③ドルメッチが紛失 → ④ベルリン五輪で開催', '①ジャーマン式がルネサンスに発明 → ②古典派で最盛期 → ③坂本良隆が紛失'], answer: '①息子のカールがリコーダーを紛失 → ②父アーノルド・ドルメッチが設計図をもとに自作 → ③ドイツでジャーマン式運指が製作・大量生産 → ④1936年ベルリン五輪で坂本良隆が感銘を受け日本へ持ち帰る → ⑤日本管楽器株式会社（後のヤマハ）が製造開始', explanation: 'プリント5枚目右側の「リコーダーの復活エピソード」と「日本への伝来」の流れです。' },
+            { id: 'ma2_10', group: 'applied', category: '応用2：リコーダー運指と歴史', type: 'choice', question: 'プリント5枚目の記載によると、ドイツで製作された「ジャーマン式運指」のリコーダーが学校教育に使われるようになった背景として記されている内容はどれか。', choices: ['ハ長調の演奏が容易で安価だったため大量生産が続けられ、ナチスが台頭して音楽や教育を支配するようになると学校教育に使われるようになった', 'すべての調が演奏しやすく、1本ずつ手作りされた高級品だったから', 'イギリスのアーノルド・ドルメッチがドイツで発明したから', 'ベルリンオリンピックの後に日本からドイツへ輸出されたから'], answer: 'ハ長調の演奏が容易で安価だったため大量生産が続けられ、ナチスが台頭して音楽や教育を支配するようになると学校教育に使われるようになった', explanation: 'プリント5枚目右側「日本への伝来」第1段落の記述そのままの内容です。' },
+            { id: 'ma2_11', group: 'applied', category: '応用2：リコーダー運指と歴史', type: 'choice', question: '1936年のベルリンオリンピックの祭典でリコーダー演奏に感銘を受けた坂本良隆が、日本に持ち帰ったリコーダーの3種類はどれか。', choices: ['ソプラノ、アルト、テナー', 'コントラバス、グレートバス、バス', 'ソプラニーノ、クライネソプラニーノ、バス', 'アルトのみ'], answer: 'ソプラノ、アルト、テナー', explanation: 'プリント5枚目に「ソプラノ、アルト、テナーを日本に持ち帰った。」と記載されています。' },
+            { id: 'ma2_12', group: 'applied', category: '応用2：リコーダー運指と歴史', type: 'choice', question: '坂本良隆が日本でのリコーダー制作を働きかけた「日本管楽器株式会社」は、後の何という会社か。', choices: ['ヤマハ株式会社', 'カワイ楽器製作所', 'ローランド株式会社', 'コルグ株式会社'], answer: 'ヤマハ株式会社', explanation: 'プリント5枚目に「日本管楽器株式会社（後のヤマハ株式会社）に働きかけ、製造がはじまった。」とあります。' },
+            { id: 'ma2_13', group: 'applied', category: '応用2：リコーダー運指と歴史', type: 'choice', question: 'プリント5枚目のプロフィール欄に記されている「坂本良隆」に関する記述として誤っているものはどれか。', choices: ['19世紀末のロンドンのバイオリン教師で、息子のカールのためにリコーダーを自作した', '1925年にベルリン音楽大学指揮科を卒業した', 'ヒンデミット、シュタイン、ヴァルター・グマインドル、山田耕筰、信時潔らに師事した', '中央大学校歌、岩手県立盛岡第四高等学校校歌、巣鴨中学校・高等学校学園歌、狛江市立狛江第三小学校校歌などを手掛けている'], answer: '19世紀末のロンドンのバイオリン教師で、息子のカールのためにリコーダーを自作した', explanation: 'それはアーノルド・ドルメッチの記述です。他の3つはすべてプリント5枚目右下の坂本良隆プロフィールに記載されています。' },
+            { id: 'ma2_14', group: 'applied', category: '応用2：リコーダー運指と歴史', type: 'choice', question: 'プリント4枚目の8種類のリコーダーのうち、「テノール」と「ソプラノ」の間にある、学校教育で扱うリコーダーはどれか。', choices: ['アルト', 'バス', 'ソプラニーノ', 'グレートバス'], answer: 'アルト', explanation: '④テノール → ⑤アルト → ⑥ソプラノの順に並んでいます。' },
+            { id: 'ma2_15', group: 'applied', category: '応用2：リコーダー運指と歴史', type: 'ox', question: 'プリント4枚目の記載によると、タンギングはただ音をとめるだけではなく、演奏の表現が広がり、音と音のつなぎ目がクリアになるため必ず習得すべき奏法である。', answer: '〇', explanation: '正しい。プリント4枚目右下の記述そのままです。' },
+            { id: 'ma2_16', group: 'applied', category: '応用2：リコーダー運指と歴史', type: 'choice', question: 'バロック期に活躍した作曲家で、プリント5枚目に名前が挙げられている2人は誰か。', choices: ['ヴィヴァルディとバッハ', 'ハイドンとモーツァルト', 'シューベルトとシューマン', 'ドビュッシーとラヴェル'], answer: 'ヴィヴァルディとバッハ', explanation: 'バロック期の欄に「ヴィヴァルディやバッハなどの作曲家が、リコーダーの活躍する作品をたくさん作った。」とあります。' },
+            { id: 'ma2_17', group: 'applied', category: '応用2：リコーダー運指と歴史', type: 'calc', question: '1936年にベルリンオリンピックでリコーダー演奏に感銘を受けたとき、坂本良隆は何歳だったか。（プリント5枚目の手書きメモより・数字のみ）', answer: '34', accept: ['34', '34歳', '34才'], explanation: 'プリント5枚目の坂本良隆の写真の上に手書きで「34才のいうち君」とメモされています。' },
+            { id: 'ma2_18', group: 'applied', category: '応用2：リコーダー運指と歴史', type: 'choice', question: 'プリント5枚目の写真「（上）継ぎ目のないリコーダー」と「（下）継ぎ目のあるリコーダー」について、下の継ぎ目のあるリコーダーが登場した時代はいつか。', choices: ['バロック（17世紀〜18世紀半ば）', 'ルネサンス（15〜16世紀）', '古典派（18世紀半ば〜19世紀前半）', 'ロマン派（19世紀）'], answer: 'バロック（17世紀〜18世紀半ば）', explanation: 'バロック期にジョイント（継ぎ目）のある形に改良されました。' },
+            { id: 'ma2_19', group: 'applied', category: '応用2：リコーダー運指と歴史', type: 'text', question: 'アーノルド・ドルメッチが古いリコーダーを自作する直接のきっかけとなった、リコーダーを紛失した息子の名前を答えよ。（カタカナ3文字）', answer: 'カール', accept: ['カール', 'カール・ドルメッチ'], explanation: '息子の「カール」が紛失したことが復活のきっかけとなりました。' },
+            { id: 'ma2_20', group: 'applied', category: '応用2：リコーダー運指と歴史', type: 'choice', question: 'リコーダー8種類のうち、グレートバスとテノールの間に位置するリコーダーはどれか。', choices: ['バス', 'アルト', 'ソプラノ', 'コントラバス'], answer: 'バス', explanation: '①コントラバス → ②グレートバス → ③バス → ④テノール の順です。' },
+
+            // --- 応用3：ラヴェル《ボレロ》登場楽器・総合演習（20問） ---
+            { id: 'ma3_1', group: 'applied', category: '応用3：ボレロ登場楽器・総合', type: 'choice', question: 'プリント6枚目の打楽器のうち、《ボレロ》に登場する打楽器の総数はいくつあるか。（プリント番号①〜⑩の中で楽器名となっている数）', choices: ['6種類（ティンパニ、シンバル、バスドラム、タムタム、スネアドラム、チェレスタ）', '2種類（スネアドラム、ティンパニ）', '8種類（マリンバ、グロッケンシュピールを含むすべて）', '1種類（スネアドラムのみ）'], answer: '6種類（ティンパニ、シンバル、バスドラム、タムタム、スネアドラム、チェレスタ）', explanation: 'プリント6枚目の①ティンパニ、⑤シンバル、⑥バスドラム、⑦タムタム、⑧スネアドラム、⑩チェレスタの6種類です。' },
+            { id: 'ma3_2', group: 'applied', category: '応用3：ボレロ登場楽器・総合', type: 'choice', question: '次の打楽器のうち、プリント6枚目・7枚目の記載において《ボレロ》に登場「しない」楽器の組み合わせはどれか。', choices: ['マリンバとグロッケンシュピール', 'スネアドラムとチェレスタ', 'ティンパニとタムタム', 'バスドラムとシンバル'], answer: 'マリンバとグロッケンシュピール', explanation: 'プリント6枚目末尾に「〜ここまでが、《ボレロ》に登場する打楽器〜」とあり、7枚目の⑪マリンバと⑫グロッケンシュピールは登場しません。' },
+            { id: 'ma3_3', group: 'applied', category: '応用3：ボレロ登場楽器・総合', type: 'choice', question: 'プリント3枚目に記載されている通り、《ボレロ》で使用されていた2種類のサクソフォンはどれか。', choices: ['テナーサクソフォンとソプラノサクソフォン', 'アルトサクソフォンとバリトンサクソフォン', 'バスサクソフォンとアルトサクソフォン', 'ソプラニーノサクソフォンのみ'], answer: 'テナーサクソフォンとソプラノサクソフォン', explanation: 'プリント3枚目左下に「『ボレロ』で使用されていたのはテナーサクソフォンと、ソプラノサクソフォン。」と記載されています。' },
+            { id: 'ma3_4', group: 'applied', category: '応用3：ボレロ登場楽器・総合', type: 'choice', question: 'プリント2枚目に記載されている通り、オーボエの仲間で《ボレロ》に出てくる楽器はどれか。', choices: ['オーボエ・ダモーレ', '小クラリネット', 'ピッコロ', 'コントラバスフルート'], answer: 'オーボエ・ダモーレ', explanation: 'プリント2枚目左下に「オーボエの仲間として、ボレロに出てくるオーボエ・ダモーレなどがある。」と記載されています。' },
+            { id: 'ma3_5', group: 'applied', category: '応用3：ボレロ登場楽器・総合', type: 'choice', question: 'プリント6枚目に載っている「古来、西洋の軍楽隊などで伝統的に用いられ、後にはオーケストラ、ブラスバンド、吹奏楽といった編成の楽団にも加えられ、ドラムセットの重要な構成楽器でもある」打楽器はどれか。', choices: ['スネアドラム', 'チェレスタ', 'タムタム', 'グロッケンシュピール'], answer: 'スネアドラム', explanation: 'プリント6枚目右側の⑧スネアドラムの解説文そのままの記述です。' },
+            { id: 'ma3_6', group: 'applied', category: '応用3：ボレロ登場楽器・総合', type: 'choice', question: 'プリント6枚目に載っている「内側に、鉄琴に似た金属製の音板が音階的に並んでいて、それをハンマーで叩いて音を出す」打楽器はどれか。', choices: ['チェレスタ', 'マリンバ', 'グロッケンシュピール', 'タムタム'], answer: 'チェレスタ', explanation: 'プリント6枚目右下の⑩チェレスタの解説文そのままの記述です。' },
+            { id: 'ma3_7', group: 'applied', category: '応用3：ボレロ登場楽器・総合', type: 'choice', question: 'プリント6枚目⑦の円盤状の金属打楽器は何か。', choices: ['タムタム', 'ナッカーラ', 'シンバル', 'ティンパニ'], answer: 'タムタム', explanation: 'プリント6枚目⑦はタムタムです（⑤がシンバル）。' },
+            { id: 'ma3_8', group: 'applied', category: '応用3：ボレロ登場楽器・総合', type: 'choice', question: 'プリント2枚目・3枚目に「吹いて音を出す楽器〜木管楽器〜」として紹介されている5つの楽器の正しい組み合わせはどれか。', choices: ['フルート・オーボエ・クラリネット・ファゴット・サクソフォン', 'フルート・オーボエ・ホルン・ファゴット・チューバ', 'クラリネット・サクソフォン・ユーフォニウム・ピッコロ・ホルン', 'オーボエ・ファゴット・トロンボーン・クラリネット・トランペット'], answer: 'フルート・オーボエ・クラリネット・ファゴット・サクソフォン', explanation: 'プリント2枚目・3枚目の見出し番号①フルート、⑤オーボエ、⑩クラリネット、⑮ファゴット、⑱サクソフォンの5つです。' },
+            { id: 'ma3_9', group: 'applied', category: '応用3：ボレロ登場楽器・総合', type: 'choice', question: 'プリント1枚目に「吹いて音を出す楽器〜金管楽器〜」として紹介されている主な4つの楽器の正しい組み合わせはどれか。', choices: ['トランペット・トロンボーン・ホルン・チューバ', 'トランペット・サクソフォン・ホルン・チューバ', 'トロンボーン・フルート・ユーフォニウム・オーボエ', 'ホルン・オーボエ・トランペット・ファゴット'], answer: 'トランペット・トロンボーン・ホルン・チューバ', explanation: 'プリント1枚目の見出し番号①トランペット、③トロンボーン、⑤ホルン、⑦チューバの4つ（およびチューバの仲間⑧スーザフォン、⑨ユーフォニウム）です。' },
+            { id: 'ma3_10', group: 'applied', category: '応用3：ボレロ登場楽器・総合', type: 'choice', question: 'プリント1〜3枚目の「楽器と部品名」の組み合わせとして正しいものはどれか。', choices: ['トロンボーン：スライド ／ クラリネット：リガチャー ／ ファゴット：ボーカル（クルーク）', 'トロンボーン：リガチャー ／ クラリネット：ペダル ／ ファゴット：スライド', 'フルート：ミュート ／ ホルン：歌口 ／ ティンパニ：U字管', 'スネアドラム：歌口 ／ オーボエ：響き線 ／ チェレスタ：スライド'], answer: 'トロンボーン：スライド ／ クラリネット：リガチャー ／ ファゴット：ボーカル（クルーク）', explanation: 'それぞれの楽器固有の重要な構造・部品名です。' },
+            { id: 'ma3_11', group: 'applied', category: '応用3：ボレロ登場楽器・総合', type: 'choice', question: 'プリント1枚目の手書きメモに「ベルの内にはめるやつ」と書かれているものは何か。', choices: ['ミュート', 'マウスピース', 'スライド', 'リガチャー'], answer: 'ミュート', explanation: 'プリント1枚目左上のトランペットのベル横に手書きで「ベルの内にはめるやつ ミュート」と記載されています。' },
+            { id: 'ma3_12', group: 'applied', category: '応用3：ボレロ登場楽器・総合', type: 'choice', question: 'プリント1枚目と6枚目に記載されている「楽器とその起源・先祖」の組み合わせとして正しいものはどれか。', choices: ['ホルンの起源：角笛 ／ ティンパニの先祖：ナッカーラ', 'ホルンの起源：ナッカーラ ／ ティンパニの先祖：角笛', 'フルートの起源：リガチャー ／ クラリネットの先祖：ボーカル', 'サックスの起源：ユーフォニウム ／ オーボエの先祖：タムタム'], answer: 'ホルンの起源：角笛 ／ ティンパニの先祖：ナッカーラ', explanation: 'プリント1枚目に「起源は角笛」、プリント6枚目に「軍楽太鼓として使われていたナッカーラと呼ばれる鍋底状の楽器を先祖とする」とあります。' },
+            { id: 'ma3_13', group: 'applied', category: '応用3：ボレロ登場楽器・総合', type: 'choice', question: 'プリント1〜2枚目に記載されている「楽器とその仲間」の組み合わせとして誤っているものはどれか。', choices: ['チューバの仲間：ピッコロ', 'フルートの仲間：ピッコロ', 'オーボエの仲間：オーボエ・ダモーレ', 'チューバの仲間：スーザフォンとユーフォニウム'], answer: 'チューバの仲間：ピッコロ', explanation: 'ピッコロはフルートの仲間です。チューバの仲間は⑧スーザフォンと⑨ユーフォニウムです。' },
+            { id: 'ma3_14', group: 'applied', category: '応用3：ボレロ登場楽器・総合', type: 'choice', question: 'プリント2枚目・3枚目の木管楽器のうち、葦（あし）のリードを使わず、リッププレートに下唇を当てて歌口に息を吹き込む楽器はどれか。', choices: ['フルート', 'オーボエ', 'クラリネット', 'ファゴット'], answer: 'フルート', explanation: 'フルートはリッププレートに下唇を当てて歌口に息を吹き込みます。' },
+            { id: 'ma3_15', group: 'applied', category: '応用3：ボレロ登場楽器・総合', type: 'choice', question: 'プリント2枚目の比較表において、クラリネットが使用するリードの種類は何か。', choices: ['シングルリード', 'ダブルリード', 'リードは使わない', 'トリプルリード'], answer: 'シングルリード', explanation: 'プリント2枚目右下の比較表「その2：リードの種類が違う」に「クラリネット・・・シングルリード」と記載されています。' },
+            { id: 'ma3_16', group: 'applied', category: '応用3：ボレロ登場楽器・総合', type: 'choice', question: 'プリント2枚目の比較表において、オーボエが使用するリードの種類は何か。', choices: ['ダブルリード', 'シングルリード', 'リードは使わない', 'トリプルリード'], answer: 'ダブルリード', explanation: 'プリント2枚目右下の比較表「その2：リードの種類が違う」に「オーボエ・・・ダブルリード」と記載されています。' },
+            { id: 'ma3_17', group: 'applied', category: '応用3：ボレロ登場楽器・総合', type: 'ox', question: '17世紀のフランスで円環状の狩猟ホルンが誕生し、同じく17世紀半ばにはナッカーラを先祖とするティンパニがオーケストラに取り入れられた。', answer: '〇', explanation: '正しい。プリント1枚目と6枚目の歴史記述の通りです。' },
+            { id: 'ma3_18', group: 'applied', category: '応用3：ボレロ登場楽器・総合', type: 'ox', question: 'プリント6枚目の解説によると、ティンパニは通常、予めそれぞれチューニングしたものを並べて使用し、さらに足元のペダルを操作することにより細かく音を変えることができる。', answer: '〇', explanation: '正しい。プリント6枚目左下の記述そのままです。' },
+            { id: 'ma3_19', group: 'applied', category: '応用3：ボレロ登場楽器・総合', type: 'text', question: 'プリント2枚目右のクラリネット欄に手書きでメモされている曲名を答えよ。（カタカナ11文字・中黒含む）', answer: 'ラプソディ・イン・ブルー', accept: ['ラプソディ・イン・ブルー', 'ラプソディインブルー'], explanation: 'プリント2枚目右のクラリネット欄に「ラプソディ・イン・ブルー」の手書きメモがあります。' },
+            { id: 'ma3_20', group: 'applied', category: '応用3：ボレロ登場楽器・総合', type: 'choice', question: 'プリント3枚目の説明によると、木管楽器と金管楽器それぞれの音の出し方の違いとして正しいものはどれか。', choices: ['木管楽器は「唇の振動によらない方法で音を出す」、金管楽器は「唇の振動によって音を出す」', '木管楽器は「唇の振動によって音を出す」、金管楽器は「唇の振動によらない方法で音を出す」', 'どちらも「唇の振動によって音を出す」', 'どちらも「たたいて音を出す」'], answer: '木管楽器は「唇の振動によらない方法で音を出す」、金管楽器は「唇の振動によって音を出す」', explanation: 'プリント3枚目右側の手書き解答欄そのものの定義です。' }
+        ];
+
+        // 全160問統合
+        const ALL_QUESTIONS = [...GENERAL_QUESTIONS, ...APPLIED_QUESTIONS];
+
+        // カテゴリ定義
+        const GENERAL_CATEGORIES = [
+            { id: '第1章：金管楽器', title: '第1章：吹いて音を出す楽器〜金管楽器〜', desc: 'トランペット・ミュート・トロンボーン・ホルン・角笛・チューバ等（20問）', icon: '🎺' },
+            { id: '第2章：木管楽器', title: '第2章：吹いて音を出す楽器〜木管楽器〜', desc: 'フルート・オーボエ・クラリネット・ファゴット・サックス・分類基準（25問）', icon: '🎷' },
+            { id: '第3章：リコーダーの種類と奏法', title: '第3章：リコーダーの種類・指番号・奏法', desc: '大小8種類すべて、学校教育の2種、指番号0〜7、タンギング（20問）', icon: '🪈' },
+            { id: '第4章：リコーダーの歴史と伝来', title: '第4章：リコーダーの歴史・日本への伝来', desc: 'ルネサンス〜近現代、ドルメッチ、ベルリン五輪、坂本良隆・ヤマハ（15問）', icon: '📜' },
+            { id: '第5章：打楽器', title: '第5章：たたいて音を出す楽器〜打楽器〜', desc: 'ティンパニ・ナッカーラ・スネア・チェレスタ・マリンバ・グロッケン（20問）', icon: '🥁' }
+        ];
+
+        const APPLIED_CATEGORIES = [
+            { id: 'applied_all', title: '応用問題 全60問 総合演習', desc: '全3分野の応用問題（構造比較・指番号演算と歴史・ボレロ総整理）を網羅した全60問', icon: '🔥', count: 60 },
+            { id: '応用1：楽器構造と分類考察', title: '応用1：楽器の構造・音響・分類の比較考察', desc: '木管と金管の本質比較、オーボエとクラリネットの3つの違い、ホルン反射音など（20問）', icon: '🎼', count: 20 },
+            { id: '応用2：リコーダー運指と歴史', title: '応用2：リコーダーの運指・歴史・人物の総合考察', desc: '指番号の演算問題、ジョイントとピッチ改良、ドルメッチから坂本良隆への因果（20問）', icon: '🏛️', count: 20 },
+            { id: '応用3：ボレロ登場楽器・総合', title: '応用3：ラヴェル《ボレロ》登場楽器・総合演習', desc: '《ボレロ》登場のサックス・オーボエダモーレ・打楽器6種と非登場楽器の識別（20問）', icon: '🎶', count: 20 }
+        ];
+
+        // ==========================================
+        // 状態管理（LocalStorage連携）
+        // ==========================================
+        let state = {
+            masteredIds: JSON.parse(localStorage.getItem('music_mastered_v1') || '[]'),
+            reviewIds: JSON.parse(localStorage.getItem('music_review_v1') || '[]'),
+            darkMode: localStorage.getItem('music_dark_v1') === 'true',
+            redSheetActive: false
+        };
+
+        let currentQuiz = {
+            title: '',
+            questions: [],
+            index: 0,
+            score: 0,
+            mistakes: [],
+            answered: false
+        };
+
+        let pendingNavigation = null;
+
+        function init() {
+            if (state.darkMode) {
+                document.documentElement.classList.add('dark');
+            }
+            renderHome();
+        }
+
+        function saveState() {
+            localStorage.setItem('music_mastered_v1', JSON.stringify(state.masteredIds));
+            localStorage.setItem('music_review_v1', JSON.stringify(state.reviewIds));
+            localStorage.setItem('music_dark_v1', state.darkMode);
+            updateBadges();
+        }
+
+        function toggleDarkMode() {
+            state.darkMode = !state.darkMode;
+            document.documentElement.classList.toggle('dark', state.darkMode);
+            saveState();
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2400);
+        }
+
+        // ==========================================
+        // 確認ダイアログ付き画面遷移システム
+        // ==========================================
+        function confirmAndNavigate(destination) {
+            const quizView = document.getElementById('quiz-view');
+            if (!quizView.classList.contains('hidden')) {
+                pendingNavigation = destination;
+                openConfirmModal();
+            } else {
+                executeNavigation(destination);
+            }
+        }
+
+        function openConfirmModal() {
+            const modal = document.getElementById('confirm-modal');
+            const box = document.getElementById('confirm-modal-box');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                box.classList.remove('scale-95');
+                box.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeConfirmModal(proceed) {
+            const modal = document.getElementById('confirm-modal');
+            const box = document.getElementById('confirm-modal-box');
+            modal.classList.add('opacity-0');
+            box.classList.remove('scale-100');
+            box.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                if (proceed && pendingNavigation) {
+                    executeNavigation(pendingNavigation);
+                }
+                pendingNavigation = null;
+            }, 200);
+        }
+
+        function executeNavigation(destination) {
+            if (destination === 'home') {
+                goHome();
+            } else if (destination === 'review') {
+                startReviewMode();
+            } else if (destination === 'print') {
+                goPrintView();
+            }
+        }
+
+        // ==========================================
+        // 原本プリント閲覧＆赤シート制御
+        // ==========================================
+        function goPrintView() {
+            document.getElementById('home-view').classList.add('hidden');
+            document.getElementById('quiz-view').classList.add('hidden');
+            document.getElementById('result-view').classList.add('hidden');
+            document.getElementById('print-view').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleRedSheet() {
+            state.redSheetActive = !state.redSheetActive;
+            const container = document.getElementById('print-sheets-container');
+            const btn = document.getElementById('red-sheet-btn');
+
+            if (state.redSheetActive) {
+                document.querySelectorAll('.blank-slot').forEach(el => el.classList.remove('revealed'));
+                container.classList.add('red-sheet-active');
+                btn.innerHTML = '<span>📕 赤シート：ON（タップで個別表示）</span>';
+                btn.classList.remove('bg-rose-600', 'hover:bg-rose-700');
+                btn.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
+                showToast('赤シートをONにしました。赤枠をタップすると答えが見えます');
+            } else {
+                container.classList.remove('red-sheet-active');
+                btn.innerHTML = '<span>📕 赤シート：OFF（すべて隠す）</span>';
+                btn.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
+                btn.classList.add('bg-rose-600', 'hover:bg-rose-700');
+            }
+        }
+
+        function toggleSingleBlank(el) {
+            if (!state.redSheetActive) return;
+            el.classList.toggle('revealed');
+        }
+
+        function revealAllBlanks() {
+            state.redSheetActive = false;
+            const container = document.getElementById('print-sheets-container');
+            const btn = document.getElementById('red-sheet-btn');
+            container.classList.remove('red-sheet-active');
+            document.querySelectorAll('.blank-slot').forEach(el => el.classList.remove('revealed'));
+            btn.innerHTML = '<span>📕 赤シート：OFF（すべて隠す）</span>';
+            btn.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
+            btn.classList.add('bg-rose-600', 'hover:bg-rose-700');
+        }
+
+        // ==========================================
+        // ホーム画面の描画
+        // ==========================================
+        function updateBadges() {
+            document.getElementById('review-badge').textContent = state.reviewIds.length;
+            const total = ALL_QUESTIONS.length;
+            const mastered = state.masteredIds.length;
+            document.getElementById('total-questions-count').textContent = total;
+            document.getElementById('total-mastered').textContent = mastered;
+            const pct = Math.round((mastered / total) * 100);
+            document.getElementById('overall-progress-bar').style.width = `${pct}%`;
+        }
+
+        function renderHome() {
+            updateBadges();
+
+            const genGrid = document.getElementById('general-categories-grid');
+            genGrid.innerHTML = GENERAL_CATEGORIES.map(cat => {
+                const catQs = GENERAL_QUESTIONS.filter(q => q.category === cat.id);
+                const doneCount = catQs.filter(q => state.masteredIds.includes(q.id)).length;
+                const pct = Math.round((doneCount / catQs.length) * 100);
+
+                return `
+                <div onclick="startCategoryQuiz('${cat.id}')" class="group cursor-pointer bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-indigo-500 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-2xl">${cat.icon}</span>
+                            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">
+                                ${doneCount} / ${catQs.length} 問達成
+                            </span>
+                        </div>
+                        <h4 class="font-bold text-base mb-1 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition">${cat.title}</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-4">${cat.desc}</p>
+                    </div>
+                    <div class="w-full bg-slate-100 dark:bg-slate-700 rounded-full h-1.5 overflow-hidden">
+                        <div class="bg-indigo-600 h-1.5 rounded-full transition-all" style="width: ${pct}%"></div>
+                    </div>
+                </div>`;
+            }).join('');
+
+            const appGrid = document.getElementById('applied-categories-grid');
+            appGrid.innerHTML = APPLIED_CATEGORIES.map((cat, idx) => {
+                const catQs = cat.id === 'applied_all'
+                    ? APPLIED_QUESTIONS
+                    : APPLIED_QUESTIONS.filter(q => q.category === cat.id);
+                const doneCount = catQs.filter(q => state.masteredIds.includes(q.id)).length;
+                const pct = Math.round((doneCount / catQs.length) * 100);
+                const isMain = idx === 0;
+
+                return `
+                <div onclick="startCategoryQuiz('${cat.id}')" class="group cursor-pointer ${isMain ? 'sm:col-span-2 bg-gradient-to-br from-rose-50 to-indigo-50 dark:from-rose-950/40 dark:to-slate-800 border-rose-200 dark:border-rose-800' : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700'} rounded-2xl p-5 border hover:border-rose-500 dark:hover:border-rose-400 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <div class="flex items-center gap-2">
+                                <span class="text-2xl">${cat.icon}</span>
+                                ${isMain ? '<span class="px-2 py-0.5 text-[11px] font-bold bg-rose-600 text-white rounded-md">全60問収録</span>' : ''}
+                            </div>
+                            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white/80 dark:bg-slate-700 text-rose-700 dark:text-rose-300">
+                                ${doneCount} / ${catQs.length} 問達成
+                            </span>
+                        </div>
+                        <h4 class="font-bold text-base mb-1 group-hover:text-rose-600 dark:group-hover:text-rose-400 transition">${cat.title}</h4>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4">${cat.desc}</p>
+                    </div>
+                    <div class="w-full bg-slate-200/70 dark:bg-slate-700 rounded-full h-1.5 overflow-hidden">
+                        <div class="bg-rose-600 h-1.5 rounded-full transition-all" style="width: ${pct}%"></div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function goHome() {
+            document.getElementById('quiz-view').classList.add('hidden');
+            document.getElementById('result-view').classList.add('hidden');
+            document.getElementById('print-view').classList.add('hidden');
+            document.getElementById('home-view').classList.remove('hidden');
+            renderHome();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetProgress() {
+            state.masteredIds = [];
+            state.reviewIds = [];
+            saveState();
+            renderHome();
+            showToast('学習履歴と復習リストをリセットしました');
+        }
+
+        // ==========================================
+        // クイズ開始ロジック
+        // ==========================================
+        function shuffle(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function startCategoryQuiz(catId) {
+            let selected = [];
+            let title = '';
+
+            if (catId === 'general_all') {
+                selected = GENERAL_QUESTIONS;
+                title = '一般問題 全100問';
+            } else if (catId === 'applied_all') {
+                selected = APPLIED_QUESTIONS;
+                title = '応用問題 全60問';
+            } else if (catId.startsWith('応用')) {
+                selected = APPLIED_QUESTIONS.filter(q => q.category === catId);
+                title = catId;
+            } else {
+                selected = GENERAL_QUESTIONS.filter(q => q.category === catId);
+                title = catId;
+            }
+
+            launchQuiz(title, selected);
+        }
+
+        function startMockExam(mode) {
+            const countVal = document.getElementById('exam-count-select').value;
+            let pool = mode === 'applied' ? APPLIED_QUESTIONS : ALL_QUESTIONS;
+            let shuffled = shuffle(pool);
+            let limit = countVal === 'all' ? shuffled.length : parseInt(countVal, 10);
+            let selected = shuffled.slice(0, Math.min(limit, shuffled.length));
+            let title = mode === 'applied' ? `応用力集中テスト (${selected.length}問)` : `総合模擬試験 (${selected.length}問)`;
+            launchQuiz(title, selected);
+        }
+
+        function startRandomAllQuiz() {
+            const countVal = document.getElementById('exam-count-select').value;
+            let shuffled = shuffle(ALL_QUESTIONS);
+            let limit = countVal === 'all' ? shuffled.length : parseInt(countVal, 10);
+            let selected = shuffled.slice(0, Math.min(limit, shuffled.length));
+            launchQuiz(`完全ランダム演習 (${selected.length}問)`, selected);
+        }
+
+        function startReviewMode() {
+            if (state.reviewIds.length === 0) {
+                showToast('現在、要復習リストに問題はありません！');
+                return;
+            }
+            const selected = ALL_QUESTIONS.filter(q => state.reviewIds.includes(q.id));
+            launchQuiz('要復習リスト演習', selected);
+        }
+
+        function launchQuiz(title, questions) {
+            currentQuiz = {
+                title: title,
+                questions: questions,
+                index: 0,
+                score: 0,
+                mistakes: [],
+                answered: false
+            };
+
+            document.getElementById('home-view').classList.add('hidden');
+            document.getElementById('result-view').classList.add('hidden');
+            document.getElementById('print-view').classList.add('hidden');
+            document.getElementById('quiz-view').classList.remove('hidden');
+            document.getElementById('quiz-mode-badge').textContent = title;
+            document.getElementById('total-q-num').textContent = questions.length;
+
+            renderQuestion();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==========================================
+        // 問題表示と回答判定
+        // ==========================================
+        function getTypeLabel(type) {
+            switch (type) {
+                case 'choice': return '四択問題';
+                case 'ox': return '〇×問題';
+                case 'calc': return '数値・計算問題';
+                case 'text': return '記述式（短文）';
+                default: return '問題';
+            }
+        }
+
+        function renderQuestion() {
+            const q = currentQuiz.questions[currentQuiz.index];
+            currentQuiz.answered = false;
+
+            document.getElementById('current-q-num').textContent = currentQuiz.index + 1;
+            const pct = ((currentQuiz.index + 1) / currentQuiz.questions.length) * 100;
+            document.getElementById('quiz-progress-bar').style.width = `${pct}%`;
+
+            document.getElementById('q-category-tag').textContent = q.category;
+            document.getElementById('q-type-tag').textContent = getTypeLabel(q.type);
+            document.getElementById('q-text').textContent = q.question;
+
+            updateBookmarkButton(q.id);
+
+            const visContainer = document.getElementById('q-visual-container');
+            const visBox = document.getElementById('q-visual');
+            if (q.visual) {
+                visContainer.classList.remove('hidden');
+                visBox.innerHTML = q.visual;
+            } else {
+                visContainer.classList.add('hidden');
+                visBox.innerHTML = '';
+            }
+
+            document.getElementById('feedback-area').classList.add('hidden');
+
+            const ansArea = document.getElementById('answer-area');
+            ansArea.innerHTML = '';
+
+            if (q.type === 'choice') {
+                const shuffledChoices = shuffle(q.choices);
+                const labels = ['ア', 'イ', 'ウ', 'エ'];
+                shuffledChoices.forEach((choiceText, i) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'choice-btn w-full text-left p-4 rounded-xl border-2 border-slate-200 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-indigo-400 hover:bg-indigo-50/50 dark:hover:bg-slate-700/60 transition flex items-center gap-3 font-medium text-sm sm:text-base';
+                    btn.innerHTML = `
+                        <span class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs flex items-center justify-center shrink-0">${labels[i]}</span>
+                        <span>${choiceText}</span>
+                    `;
+                    btn.onclick = () => submitAnswer(choiceText, btn);
+                    ansArea.appendChild(btn);
+                });
+            } else if (q.type === 'ox') {
+                const grid = document.createElement('div');
+                grid.className = 'grid grid-cols-2 gap-4 pt-2';
+                ['〇', '×'].forEach(sym => {
+                    const btn = document.createElement('button');
+                    btn.className = 'choice-btn py-6 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-indigo-400 hover:bg-indigo-50/50 dark:hover:bg-slate-700/60 transition flex flex-col items-center justify-center gap-1 font-extrabold text-3xl';
+                    btn.innerHTML = `
+                        <span class="${sym === '〇' ? 'text-rose-500' : 'text-indigo-500'}">${sym}</span>
+                        <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">${sym === '〇' ? '正しい' : '誤り'}</span>
+                    `;
+                    btn.onclick = () => submitAnswer(sym, btn);
+                    grid.appendChild(btn);
+                });
+                ansArea.appendChild(grid);
+            } else if (q.type === 'calc' || q.type === 'text') {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'space-y-3 pt-2';
+                const placeholder = q.type === 'calc' ? '数字を入力してください' : '答えを入力してください';
+                wrapper.innerHTML = `
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <input type="text" id="text-answer-input" placeholder="${placeholder}"
+                            class="flex-1 px-4 py-3.5 rounded-xl border-2 border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-base font-semibold focus:outline-none focus:border-indigo-500 transition"
+                            onkeydown="if(event.key==='Enter') handleTextSubmit()">
+                        <button id="text-submit-btn" onclick="handleTextSubmit()"
+                            class="px-6 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow transition shrink-0">
+                            回答する
+                        </button>
+                    </div>
+                `;
+                ansArea.appendChild(wrapper);
+                setTimeout(() => {
+                    const inp = document.getElementById('text-answer-input');
+                    if (inp) inp.focus();
+                }, 50);
+            }
+        }
+
+        function normalizeString(str) {
+            return String(str)
+                .trim()
+                .replace(/[！-～]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0))
+                .replace(/[・･\s　]/g, '')
+                .toLowerCase();
+        }
+
+        function handleTextSubmit() {
+            const inp = document.getElementById('text-answer-input');
+            if (!inp || !inp.value.trim()) {
+                showToast('答えを入力してください');
+                return;
+            }
+            submitAnswer(inp.value.trim());
+        }
+
+        function submitAnswer(userAns, clickedBtn = null) {
+            if (currentQuiz.answered) return;
+            currentQuiz.answered = true;
+
+            const q = currentQuiz.questions[currentQuiz.index];
+            let isCorrect = false;
+
+            if (q.type === 'choice' || q.type === 'ox') {
+                isCorrect = (userAns === q.answer);
+                document.querySelectorAll('.choice-btn').forEach(btn => {
+                    btn.disabled = true;
+                    btn.classList.remove('hover:border-indigo-500', 'hover:bg-indigo-50/50');
+                    if (btn.textContent.includes(q.answer)) {
+                        btn.classList.add('border-emerald-500', 'bg-emerald-50', 'dark:bg-emerald-900/30', 'dark:border-emerald-500');
+                    }
+                });
+                if (!isCorrect && clickedBtn) {
+                    clickedBtn.classList.add('border-rose-500', 'bg-rose-50', 'dark:bg-rose-900/30', 'dark:border-rose-500');
+                }
+            } else {
+                const normUser = normalizeString(userAns);
+                const acceptList = q.accept ? q.accept.map(normalizeString) : [normalizeString(q.answer)];
+                isCorrect = acceptList.includes(normUser);
+
+                const inp = document.getElementById('text-answer-input');
+                const subBtn = document.getElementById('text-submit-btn');
+                if (inp) inp.disabled = true;
+                if (subBtn) subBtn.disabled = true;
+            }
+
+            if (isCorrect) {
+                currentQuiz.score++;
+                if (!state.masteredIds.includes(q.id)) {
+                    state.masteredIds.push(q.id);
+                }
+                state.reviewIds = state.reviewIds.filter(id => id !== q.id);
+            } else {
+                currentQuiz.mistakes.push(q);
+                if (!state.reviewIds.includes(q.id)) {
+                    state.reviewIds.push(q.id);
+                }
+            }
+            saveState();
+            updateBookmarkButton(q.id);
+
+            const fbArea = document.getElementById('feedback-area');
+            const fbBanner = document.getElementById('feedback-banner');
+            const fbIcon = document.getElementById('feedback-icon');
+            const fbTitle = document.getElementById('feedback-title');
+            const fbCorrect = document.getElementById('feedback-correct-answer');
+            const fbExp = document.getElementById('feedback-explanation');
+
+            fbArea.classList.remove('hidden');
+            if (isCorrect) {
+                fbBanner.className = 'p-4 rounded-xl mb-4 flex items-start gap-3 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200';
+                fbIcon.textContent = '〇';
+                fbIcon.className = 'text-xl font-extrabold text-emerald-600 dark:text-emerald-400';
+                fbTitle.textContent = '正解！';
+                fbCorrect.textContent = `解答：${q.answer}`;
+            } else {
+                fbBanner.className = 'p-4 rounded-xl mb-4 flex items-start gap-3 bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-900 dark:text-rose-200';
+                fbIcon.textContent = '×';
+                fbIcon.className = 'text-xl font-extrabold text-rose-600 dark:text-rose-400';
+                fbTitle.textContent = `不正解（あなたの回答：${userAns}）`;
+                fbCorrect.textContent = `正しい解答：${q.answer}`;
+            }
+
+            fbExp.textContent = q.explanation;
+
+            const nextBtn = document.getElementById('next-btn');
+            if (currentQuiz.index === currentQuiz.questions.length - 1) {
+                nextBtn.querySelector('span').textContent = '結果を見る';
+            } else {
+                nextBtn.querySelector('span').textContent = '次の問題へ';
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuiz.index < currentQuiz.questions.length - 1) {
+                currentQuiz.index++;
+                renderQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        // ==========================================
+        // ブックマーク（要復習リスト）操作
+        // ==========================================
+        function updateBookmarkButton(qId) {
+            const isBookmarked = state.reviewIds.includes(qId);
+            const btn = document.getElementById('bookmark-btn');
+            const icon = document.getElementById('bookmark-icon');
+            if (isBookmarked) {
+                icon.textContent = '★';
+                btn.classList.add('bg-amber-50', 'border-amber-400', 'text-amber-700', 'dark:bg-amber-900/40', 'dark:text-amber-300');
+            } else {
+                icon.textContent = '☆';
+                btn.classList.remove('bg-amber-50', 'border-amber-400', 'text-amber-700', 'dark:bg-amber-900/40', 'dark:text-amber-300');
+            }
+        }
+
+        function toggleBookmarkCurrent() {
+            const q = currentQuiz.questions[currentQuiz.index];
+            if (state.reviewIds.includes(q.id)) {
+                state.reviewIds = state.reviewIds.filter(id => id !== q.id);
+                showToast('復習リストから解除しました');
+            } else {
+                state.reviewIds.push(q.id);
+                showToast('復習リストに追加しました');
+            }
+            saveState();
+            updateBookmarkButton(q.id);
+        }
+
+        // ==========================================
+        // 結果画面
+        // ==========================================
+        function showResult() {
+            document.getElementById('quiz-view').classList.add('hidden');
+            document.getElementById('result-view').classList.remove('hidden');
+
+            const total = currentQuiz.questions.length;
+            const score = currentQuiz.score;
+            const pct = Math.round((score / total) * 100);
+
+            document.getElementById('result-subtitle').textContent = currentQuiz.title;
+            document.getElementById('result-score').textContent = score;
+            document.getElementById('result-total').textContent = total;
+            document.getElementById('result-percentage').textContent = `正答率：${pct}%`;
+
+            const mistakeSec = document.getElementById('result-mistakes-section');
+            const mistakeList = document.getElementById('result-mistakes-list');
+            const retryBtn = document.getElementById('retry-mistakes-btn');
+
+            if (currentQuiz.mistakes.length > 0) {
+                mistakeSec.classList.remove('hidden');
+                retryBtn.classList.remove('hidden');
+                mistakeList.innerHTML = currentQuiz.mistakes.map(m => `
+                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 text-xs">
+                        <div class="font-bold text-slate-700 dark:text-slate-200 mb-1">${m.question}</div>
+                        <div class="text-emerald-600 dark:text-emerald-400 font-semibold">正解：${m.answer}</div>
+                    </div>
+                `).join('');
+            } else {
+                mistakeSec.classList.add('hidden');
+                retryBtn.classList.add('hidden');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function retryMistakes() {
+            if (currentQuiz.mistakes.length > 0) {
+                launchQuiz('間違えた問題の再挑戦', [...currentQuiz.mistakes]);
+            }
+        }
+
+        window.onload = init;
+    </script>
+</body>
+</html>
